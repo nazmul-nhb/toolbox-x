@@ -27,7 +27,8 @@
 			"a11y": {
 				"useButtonType": "info",
 				"useKeyWithClickEvents": "info",
-				"noStaticElementInteractions": "info"
+				"noStaticElementInteractions": "info",
+				"noNoninteractiveTabindex": "info"
 			},
 			"complexity": {
 				"noImportantStyles": "info"

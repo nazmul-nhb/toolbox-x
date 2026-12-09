@@ -72,8 +72,8 @@ Modules sorted by bytes contributed to the output bundle. Large modules may indi
 | 6.5 kB | 0.5% | `src/string/diff.ts` |
 | 6.4 kB | 0.5% | `src/index.d.ts` |
 | 6.4 kB | 0.4% | `src/array/transform.ts` |
-| 6.3 kB | 0.4% | `src/types/string.d.ts` |
 | 6.3 kB | 0.4% | `src/hash/TextCodec.ts` |
+| 6.2 kB | 0.4% | `src/types/string.d.ts` |
 | 6.2 kB | 0.4% | `src/http-status/HttpStatus.ts` |
 | 6.2 kB | 0.4% | `src/guards/non-primitives.ts` |
 | 6.2 kB | 0.4% | `src/number/Currency.ts` |
@@ -135,9 +135,9 @@ Modules sorted by bytes contributed to the output bundle. Large modules may indi
 | 2.1 kB | 0.1% | `src/http-status/constants.d.ts` |
 | 2.0 kB | 0.1% | `src/number/guards.ts` |
 | 2.0 kB | 0.1% | `src/string/utilities.ts` |
-| 1.9 kB | 0.1% | `src/types/converter.d.ts` |
-| 1.9 kB | 0.1% | `src/number/helpers.ts` |
+| 2.0 kB | 0.1% | `src/types/converter.d.ts` |
 | 1.9 kB | 0.1% | `src/types/hash.d.ts` |
+| 1.9 kB | 0.1% | `src/number/helpers.ts` |
 | 1.9 kB | 0.1% | `src/string/case.d.ts` |
 | 1.8 kB | 0.1% | `src/date/utils.d.ts` |
 | 1.8 kB | 0.1% | `src/string/constants.ts` |
@@ -2798,7 +2798,7 @@ Complete dependency information for each module.
 
 ### `src/types/converter.d.ts`
 
-- **Output contribution**: 1.9 kB
+- **Output contribution**: 2.0 kB
 - **Imported by** (9 files): `src/converter/Converter.d.ts` `src/converter/data.d.ts` `src/converter/length.d.ts` `src/converter/mass.d.ts` `src/converter/temp.d.ts` `src/converter/time.d.ts` `src/converter/volume.d.ts` `src/converter/base.d.ts` `src/converter/area.d.ts`
 - **Imports**:
   - `src/converter/data.d.ts`
@@ -2932,7 +2932,7 @@ Complete dependency information for each module.
 
 ### `src/types/string.d.ts`
 
-- **Output contribution**: 6.3 kB
+- **Output contribution**: 6.2 kB
 - **Imported by** (7 files): `src/string/anagram.d.ts` `src/string/convert.d.ts` `src/string/diff.d.ts` `src/string/basics.d.ts` `src/string/case.d.ts` `src/types/form.d.ts` `src/dom/query.d.ts`
 - **Imports**:
   - `src/string/constants.d.ts`
@@ -3149,7 +3149,7 @@ This section contains raw, grep-friendly data. Use these patterns:
 [MODULE: src/converter/base.ts]
 [OUTPUT_BYTES: src/converter/base.ts = 7685 bytes]
 [MODULE: src/types/object.d.ts]
-[OUTPUT_BYTES: src/types/object.d.ts = 7356 bytes]
+[OUTPUT_BYTES: src/types/object.d.ts = 7342 bytes]
 [MODULE: src/object/convert.ts]
 [OUTPUT_BYTES: src/object/convert.ts = 7115 bytes]
 [MODULE: src/index.ts]
@@ -3162,10 +3162,10 @@ This section contains raw, grep-friendly data. Use these patterns:
 [OUTPUT_BYTES: src/index.d.ts = 6546 bytes]
 [MODULE: src/array/transform.ts]
 [OUTPUT_BYTES: src/array/transform.ts = 6514 bytes]
-[MODULE: src/types/string.d.ts]
-[OUTPUT_BYTES: src/types/string.d.ts = 6447 bytes]
 [MODULE: src/hash/TextCodec.ts]
 [OUTPUT_BYTES: src/hash/TextCodec.ts = 6439 bytes]
+[MODULE: src/types/string.d.ts]
+[OUTPUT_BYTES: src/types/string.d.ts = 6377 bytes]
 [MODULE: src/http-status/HttpStatus.ts]
 [OUTPUT_BYTES: src/http-status/HttpStatus.ts = 6373 bytes]
 [MODULE: src/guards/non-primitives.ts]
@@ -3235,7 +3235,7 @@ This section contains raw, grep-friendly data. Use these patterns:
 [MODULE: src/number/range.ts]
 [OUTPUT_BYTES: src/number/range.ts = 3677 bytes]
 [MODULE: src/types/number.d.ts]
-[OUTPUT_BYTES: src/types/number.d.ts = 3562 bytes]
+[OUTPUT_BYTES: src/types/number.d.ts = 3602 bytes]
 [MODULE: src/array/basics.ts]
 [OUTPUT_BYTES: src/array/basics.ts = 3300 bytes]
 [MODULE: src/dom/storage.ts]
@@ -3275,7 +3275,7 @@ This section contains raw, grep-friendly data. Use these patterns:
 [MODULE: src/date/parse.ts]
 [OUTPUT_BYTES: src/date/parse.ts = 2279 bytes]
 [MODULE: src/types/colors.d.ts]
-[OUTPUT_BYTES: src/types/colors.d.ts = 2273 bytes]
+[OUTPUT_BYTES: src/types/colors.d.ts = 2252 bytes]
 [MODULE: src/converter/Converter.ts]
 [OUTPUT_BYTES: src/converter/Converter.ts = 2188 bytes]
 [MODULE: src/guards/index.d.ts]
@@ -3289,11 +3289,11 @@ This section contains raw, grep-friendly data. Use these patterns:
 [MODULE: src/string/utilities.ts]
 [OUTPUT_BYTES: src/string/utilities.ts = 2019 bytes]
 [MODULE: src/types/converter.d.ts]
-[OUTPUT_BYTES: src/types/converter.d.ts = 1995 bytes]
+[OUTPUT_BYTES: src/types/converter.d.ts = 2012 bytes]
+[MODULE: src/types/hash.d.ts]
+[OUTPUT_BYTES: src/types/hash.d.ts = 1980 bytes]
 [MODULE: src/number/helpers.ts]
 [OUTPUT_BYTES: src/number/helpers.ts = 1970 bytes]
-[MODULE: src/types/hash.d.ts]
-[OUTPUT_BYTES: src/types/hash.d.ts = 1958 bytes]
 [MODULE: src/string/case.d.ts]
 [OUTPUT_BYTES: src/string/case.d.ts = 1925 bytes]
 [MODULE: src/date/utils.d.ts]
@@ -3313,7 +3313,7 @@ This section contains raw, grep-friendly data. Use these patterns:
 [MODULE: src/string/guards.ts]
 [OUTPUT_BYTES: src/string/guards.ts = 1668 bytes]
 [MODULE: src/types/array.d.ts]
-[OUTPUT_BYTES: src/types/array.d.ts = 1598 bytes]
+[OUTPUT_BYTES: src/types/array.d.ts = 1610 bytes]
 [MODULE: src/number/constants.d.ts]
 [OUTPUT_BYTES: src/number/constants.d.ts = 1591 bytes]
 [MODULE: src/types/stylog.ts]
@@ -3329,7 +3329,7 @@ This section contains raw, grep-friendly data. Use these patterns:
 [MODULE: src/object/objectify.d.ts]
 [OUTPUT_BYTES: src/object/objectify.d.ts = 1298 bytes]
 [MODULE: src/types/form.d.ts]
-[OUTPUT_BYTES: src/types/form.d.ts = 1253 bytes]
+[OUTPUT_BYTES: src/types/form.d.ts = 1267 bytes]
 [MODULE: src/types/http-status.d.ts]
 [OUTPUT_BYTES: src/types/http-status.d.ts = 1214 bytes]
 [MODULE: src/constants.ts]
