@@ -15,9 +15,9 @@ minimumReleaseAgeExclude:
 
 minimumReleaseAge: 120
 
-peerDependencyRules:
-    allowedVersions:
-        typescript: "7"
+# overrides:
+#     allowedVersions:
+#         typescript: "7"
 
 permissions:
     ai:

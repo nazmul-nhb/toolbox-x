@@ -138,10 +138,10 @@
 		"email": "nazmulnhb@gmail.com"
 	},
 	"license": "Apache-2.0",
-	"packageManager": "pnpm@12.28.0",
+	"packageManager": "pnpm@12.29.0",
 	"devDependencies": {
 		"@biomejs/biome": "^2.6.10",
-		"@types/node": "^26.6.11",
+		"@types/node": "^26.6.12",
 		"@vitest/coverage-v8": "^5.1.2",
 		"@vitest/ui": "5.1.2",
 		"happy-dom": "^21.0.4",
@@ -149,8 +149,8 @@
 		"lint-staged": "^17.7.0",
 		"nhb-scripts": "^1.9.2",
 		"prettier": "^3.10.2",
-		"rolldown": "^1.4.0",
-		"tsdown": "^0.23.9",
+		"rolldown": "^1.5.0",
+		"tsdown": "^0.23.10",
 		"typescript": "^7.0.2",
 		"vitest": "^5.1.2"
 	},
