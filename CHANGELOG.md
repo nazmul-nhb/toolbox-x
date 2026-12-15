@@ -4,6 +4,17 @@ All notable changes to **toolbox-x** will be documented in this file.
 
 > Auto-generated from git history using [changelog-maker](https://github.com/nodejs/changelog-maker).
 
+## [v2.8.0](https://github.com/nazmul-nhb/toolbox-x/releases/tag/v2.8.0) — 2026-12-15
+
+[Compare changes](https://github.com/nazmul-nhb/toolbox-x/compare/v2.7.0...v2.8.0)
+
+* \[[`7d98917214`](https://github.com/nazmul-nhb/toolbox-x/commit/7d98917214)] - ✨ feat(guards): added new type-guard `isObjectWithProperties` with docs (Nazmul Hassan)
+* \[[`54643d5de9`](https://github.com/nazmul-nhb/toolbox-x/commit/54643d5de9)] - 📚 docs: updated docs deps and toc style (Nazmul Hassan)
+* \[[`a9716468d0`](https://github.com/nazmul-nhb/toolbox-x/commit/a9716468d0)] - 📚 docs(ai): updated ai chat ui and related configs and deps (Nazmul Hassan)
+* \[[`37cf0b0b4f`](https://github.com/nazmul-nhb/toolbox-x/commit/37cf0b0b4f)] - 📚 docs: updated deps, and adjusted fumadocs new api (Nazmul Hassan)
+* \[[`522348e905`](https://github.com/nazmul-nhb/toolbox-x/commit/522348e905)] - 📚 docs(changelog): updated changelog generator script (Nazmul Hassan)
+* \[[`dc68e9d33c`](https://github.com/nazmul-nhb/toolbox-x/commit/dc68e9d33c)] - 📚 docs: updated CHANGELOG.md for v2.7.0 (github-actions\[bot])
+
 ## [v2.7.0](https://github.com/nazmul-nhb/toolbox-x/releases/tag/v2.7.0) — 2026-11-28
 
 [Compare changes](https://github.com/nazmul-nhb/toolbox-x/compare/v2.6.21...v2.7.0)
