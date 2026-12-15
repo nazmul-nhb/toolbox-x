@@ -10,6 +10,7 @@ import type {
 import type {
 	$DeepPartial,
 	$UnionToIntersection,
+	GuardFn,
 	Prettify,
 	Split,
 	Tuple,
@@ -476,3 +477,13 @@ export type ParsedObjectValues<T extends GenericObject, ParseNested extends bool
 					? T[K] | GenericObject
 					: T[K];
 };
+
+/** Represents an object of type-guard functions */
+export type TypeGuards = Record<string, GuardFn>;
+
+type GuardedType<T> = T extends GuardFn<infer U> ? U : never;
+
+/** Represents an object whose properties are inferred from type-guards */
+export type TypedObject<P extends TypeGuards> = Prettify<{
+	[K in keyof P]: GuardedType<P[K]>;
+}>;

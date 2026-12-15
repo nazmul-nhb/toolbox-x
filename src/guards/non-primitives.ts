@@ -6,7 +6,8 @@ import type {
 	MethodDescriptor,
 	ValidArray,
 } from 'src/types/index';
-import type { GenericObject } from 'src/types/object';
+import type { GenericObject, TypedObject, TypeGuards } from 'src/types/object';
+import type { GuardFn } from 'src/types/utils';
 
 /**
  * * Type guard to check if a value is an array.
@@ -58,6 +59,24 @@ export function isObjectWithKeys<Key extends string>(
 }
 
 /**
+ * * Type guard to check if a value is an object with specific properties.
+ * @param value The value to check.
+ * @param props Object containing the keys of the expected object and a type-guard to check the value of each property.
+ * @returns `true` if the value is an object with the specified properties, otherwise `false`.
+ */
+export function isObjectWithProperties<Props extends TypeGuards>(
+	value: unknown,
+	props: Props
+): value is TypedObject<Props> {
+	return (
+		isObject(value) &&
+		Object.entries(props).every(([key, typeCheck]) => {
+			return key in value && typeCheck(value[key]);
+		})
+	);
+}
+
+/**
  * * Type guard to check if a value is an empty object.
  * @param value - The value to check.
  * @returns `true` if the value is an empty object, otherwise `false`.
@@ -104,10 +123,7 @@ export function isDate(value: unknown): value is Date {
  *
  * @remarks This guard checks every element of the array. For lightweight checks, use {@link isFirstElementOfType}.
  */
-export function isArrayOfType<T>(
-	value: unknown,
-	typeCheck: (item: unknown) => item is T
-): value is T[] {
+export function isArrayOfType<T>(value: unknown, typeCheck: GuardFn<T>): value is T[] {
 	return isArray(value) && value?.every(typeCheck);
 }
 
@@ -120,10 +136,7 @@ export function isArrayOfType<T>(
  * @remarks This guard only checks the first element of the array. It does not check the rest of the elements.
  * 			Use {@link isArrayOfType} for a more comprehensive check.
  */
-export function isFirstElementOfType<T>(
-	value: unknown,
-	typeCheck: (item: unknown) => item is T
-): value is T[] {
+export function isFirstElementOfType<T>(value: unknown, typeCheck: GuardFn<T>): value is T[] {
 	return isArray(value) && typeCheck(value?.[0]);
 }
 

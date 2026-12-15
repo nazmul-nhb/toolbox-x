@@ -1,4 +1,4 @@
-import type { AdvancedTypes, List, NormalPrimitive, Numeric } from 'src/types/index';
+import type { AdvancedTypes, GenericFn, List, NormalPrimitive, Numeric } from 'src/types/index';
 import type { GenericObject, NestedPrimitiveKey } from 'src/types/object';
 
 /** Options to initialize Paginator */
@@ -63,8 +63,7 @@ export interface ArrayOfObjectsToStringOptions<T> {
 
 /** * Combined options for array-to-string conversion. */
 export type ArrayToStringOptions<T> =
-	| ArrayOfPrimitivesToStringOptions
-	| ArrayOfObjectsToStringOptions<T>;
+	ArrayOfPrimitivesToStringOptions | ArrayOfObjectsToStringOptions<T>;
 
 /** Options that control how a method is defined on a prototype using `definePrototypeMethod` utility. */
 export interface ProtoMethodOptions {
@@ -921,3 +920,23 @@ export type PropertyKeys<T, PK extends PropertyKey = PropertyKey> = {
 
 /** Represents only the properties and values of a class as object excluding the methods */
 export type Properties<T, PK extends PropertyKey = PropertyKey> = Pick<T, PropertyKeys<T, PK>>;
+
+/** Represents a type-guard function */
+export type GuardFn<T = unknown> = (value: unknown) => value is T;
+
+export type ClassMethodNames<T> = {
+	[K in keyof T]: T[K] extends GenericFn ? K : never;
+}[keyof T];
+
+export type ClassPropertyNames<T> = {
+	[K in keyof T]: T[K] extends GenericFn ? never : K;
+}[keyof T];
+
+export type IfEquals<X, Y, A = X, B = never> =
+	(<T>() => T extends X ? 1 : 2) extends <T>() => T extends Y ? 1 : 2 ? A : B;
+
+export type GetterNames<T> = {
+	[P in keyof T]-?: T[P] extends GenericFn
+		? never
+		: IfEquals<{ [Q in P]: T[P] }, { -readonly [Q in P]: T[P] }, never, P>;
+}[keyof T];

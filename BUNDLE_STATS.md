@@ -31,7 +31,7 @@ Modules sorted by bytes contributed to the output bundle. Large modules may indi
 |--------------|------------|--------|
 | 109.2 kB | 7.7% | `src/date/timezone.ts` |
 | 46.4 kB | 3.3% | `src/http-status/constants.ts` |
-| 29.2 kB | 2.1% | `src/types/utils.ts` |
+| 29.8 kB | 2.1% | `src/types/utils.ts` |
 | 27.1 kB | 1.9% | `src/colors/Color.ts` |
 | 26.1 kB | 1.8% | `src/hash/utils.ts` |
 | 25.8 kB | 1.8% | `src/stylog/Stylog.ts` |
@@ -41,10 +41,10 @@ Modules sorted by bytes contributed to the output bundle. Large modules may indi
 | 20.8 kB | 1.5% | `src/hash/Signet.ts` |
 | 18.8 kB | 1.3% | `src/string/convert.ts` |
 | 17.0 kB | 1.2% | `src/types/date.ts` |
+| 15.3 kB | 1.1% | `src/types/object.ts` |
 | 15.1 kB | 1.1% | `src/utils/miscellaneous.ts` |
 | 15.0 kB | 1.1% | `src/date/utils.ts` |
-| 14.9 kB | 1.1% | `src/types/object.ts` |
-| 14.9 kB | 1.1% | `src/date/timezone.d.ts` |
+| 14.9 kB | 1.0% | `src/date/timezone.d.ts` |
 | 13.7 kB | 1.0% | `src/colors/convert.ts` |
 | 11.8 kB | 0.8% | `src/number/constants.ts` |
 | 11.2 kB | 0.8% | `src/number/convert.ts` |
@@ -60,22 +60,22 @@ Modules sorted by bytes contributed to the output bundle. Large modules may indi
 | 9.2 kB | 0.6% | `src/object/objectify.ts` |
 | 9.1 kB | 0.6% | `src/hash/uuid.ts` |
 | 8.8 kB | 0.6% | `src/types/date.d.ts` |
+| 8.6 kB | 0.6% | `src/types/utils.d.ts` |
 | 8.5 kB | 0.6% | `src/pluralizer/rules.ts` |
-| 8.0 kB | 0.6% | `src/types/utils.d.ts` |
 | 7.8 kB | 0.5% | `src/utils/Paginator.ts` |
 | 7.6 kB | 0.5% | `src/types/index.ts` |
 | 7.5 kB | 0.5% | `src/converter/base.ts` |
-| 7.2 kB | 0.5% | `src/types/object.d.ts` |
+| 7.4 kB | 0.5% | `src/types/object.d.ts` |
 | 6.9 kB | 0.5% | `src/object/convert.ts` |
+| 6.8 kB | 0.5% | `src/guards/non-primitives.ts` |
 | 6.7 kB | 0.5% | `src/index.ts` |
 | 6.5 kB | 0.5% | `src/date/constants.ts` |
 | 6.5 kB | 0.5% | `src/string/diff.ts` |
 | 6.4 kB | 0.5% | `src/index.d.ts` |
 | 6.4 kB | 0.4% | `src/array/transform.ts` |
 | 6.3 kB | 0.4% | `src/hash/TextCodec.ts` |
-| 6.2 kB | 0.4% | `src/types/string.d.ts` |
+| 6.3 kB | 0.4% | `src/types/string.d.ts` |
 | 6.2 kB | 0.4% | `src/http-status/HttpStatus.ts` |
-| 6.2 kB | 0.4% | `src/guards/non-primitives.ts` |
 | 6.2 kB | 0.4% | `src/number/Currency.ts` |
 | 6.0 kB | 0.4% | `src/colors/utils.ts` |
 | 5.8 kB | 0.4% | `src/verbalizer/rules.ts` |
@@ -124,18 +124,18 @@ Modules sorted by bytes contributed to the output bundle. Large modules may indi
 | 2.4 kB | 0.2% | `src/string/helpers.ts` |
 | 2.4 kB | 0.2% | `src/stylog/utils.ts` |
 | 2.4 kB | 0.2% | `src/dom/utils.ts` |
+| 2.4 kB | 0.2% | `src/guards/index.ts` |
 | 2.3 kB | 0.2% | `src/number/fibonacci.ts` |
-| 2.3 kB | 0.2% | `src/guards/index.ts` |
 | 2.3 kB | 0.2% | `src/utils/xtras.ts` |
 | 2.2 kB | 0.2% | `src/date/parse.ts` |
 | 2.2 kB | 0.2% | `src/types/colors.d.ts` |
 | 2.1 kB | 0.2% | `src/converter/Converter.ts` |
-| 2.1 kB | 0.1% | `src/guards/index.d.ts` |
+| 2.1 kB | 0.2% | `src/guards/index.d.ts` |
 | 2.1 kB | 0.1% | `src/date/greet.ts` |
 | 2.1 kB | 0.1% | `src/http-status/constants.d.ts` |
 | 2.0 kB | 0.1% | `src/number/guards.ts` |
 | 2.0 kB | 0.1% | `src/string/utilities.ts` |
-| 2.0 kB | 0.1% | `src/types/converter.d.ts` |
+| 1.9 kB | 0.1% | `src/types/converter.d.ts` |
 | 1.9 kB | 0.1% | `src/types/hash.d.ts` |
 | 1.9 kB | 0.1% | `src/number/helpers.ts` |
 | 1.9 kB | 0.1% | `src/string/case.d.ts` |
@@ -143,6 +143,7 @@ Modules sorted by bytes contributed to the output bundle. Large modules may indi
 | 1.8 kB | 0.1% | `src/string/constants.ts` |
 | 1.8 kB | 0.1% | `src/stylog/helpers.ts` |
 | 1.7 kB | 0.1% | `src/utils/miscellaneous.d.ts` |
+| 1.7 kB | 0.1% | `src/guards/non-primitives.d.ts` |
 | 1.7 kB | 0.1% | `src/converter/constants.ts` |
 | 1.7 kB | 0.1% | `src/date/calculation.ts` |
 | 1.6 kB | 0.1% | `src/date/constants.d.ts` |
@@ -151,7 +152,6 @@ Modules sorted by bytes contributed to the output bundle. Large modules may indi
 | 1.6 kB | 0.1% | `src/number/constants.d.ts` |
 | 1.5 kB | 0.1% | `src/types/stylog.ts` |
 | 1.5 kB | 0.1% | `src/colors/convert.d.ts` |
-| 1.5 kB | 0.1% | `src/guards/non-primitives.d.ts` |
 | 1.4 kB | 0.1% | `src/date/index.ts` |
 | 1.3 kB | 0.1% | `src/date/index.d.ts` |
 | 1.3 kB | 0.1% | `src/object/objectify.d.ts` |
@@ -297,7 +297,7 @@ Each entry point and the total code it loads (including shared chunks).
 
 **Loads these chunks** (code-splitting):
 - `Color-7f6462ab.d.mts` (24.9 kB, import-statement)
-- `index-635a11c1.d.mts` (291.8 kB, import-statement)
+- `index-635a11c1.d.mts` (292.8 kB, import-statement)
 
 **Bundled modules** (sorted by contribution):
 
@@ -319,7 +319,7 @@ Each entry point and the total code it loads (including shared chunks).
 - `css-colors-3ec627a6.mjs` (4.3 kB, import-statement)
 - `guards-5c838198.mjs` (5.8 kB, import-statement)
 - `primitives-73976ecd.mjs` (4.2 kB, import-statement)
-- `utilities-1f1f1e02.mjs` (14.4 kB, import-statement)
+- `utilities-1f1f1e02.mjs` (14.9 kB, import-statement)
 - `constants-bd3e981f.mjs` (1.3 kB, import-statement)
 
 **Bundled modules** (sorted by contribution):
@@ -337,7 +337,7 @@ Each entry point and the total code it loads (including shared chunks).
 **Bundle size**: 4.9 kB
 
 **Loads these chunks** (code-splitting):
-- `index-635a11c1.d.mts` (291.8 kB, import-statement)
+- `index-635a11c1.d.mts` (292.8 kB, import-statement)
 - `css-colors-7c8f8140.d.mts` (5.8 kB, import-statement)
 - `constants-1403b51d.d.mts` (2.2 kB, import-statement)
 - `constants-2affa34f.d.mts` (2.0 kB, import-statement)
@@ -381,7 +381,7 @@ Each entry point and the total code it loads (including shared chunks).
 
 **Loads these chunks** (code-splitting):
 - `area-860b251b.d.mts` (21.1 kB, import-statement)
-- `index-635a11c1.d.mts` (291.8 kB, import-statement)
+- `index-635a11c1.d.mts` (292.8 kB, import-statement)
 
 **Bundled modules** (sorted by contribution):
 
@@ -397,7 +397,7 @@ Each entry point and the total code it loads (including shared chunks).
 
 **Loads these chunks** (code-splitting):
 - `constants-d429fa7d.mjs` (2.3 kB, import-statement)
-- `utilities-1f1f1e02.mjs` (14.4 kB, import-statement)
+- `utilities-1f1f1e02.mjs` (14.9 kB, import-statement)
 
 **Bundled modules** (sorted by contribution):
 
@@ -420,7 +420,7 @@ Each entry point and the total code it loads (including shared chunks).
 **Bundle size**: 12.7 kB
 
 **Loads these chunks** (code-splitting):
-- `index-635a11c1.d.mts` (291.8 kB, import-statement)
+- `index-635a11c1.d.mts` (292.8 kB, import-statement)
 
 **Bundled modules** (sorted by contribution):
 
@@ -440,7 +440,7 @@ Each entry point and the total code it loads (including shared chunks).
 **Loads these chunks** (code-splitting):
 - `constants-fda70b85.mjs` (4.5 kB, import-statement)
 - `parse-ade3c0ce.mjs` (6.2 kB, import-statement)
-- `utilities-1f1f1e02.mjs` (14.4 kB, import-statement)
+- `utilities-1f1f1e02.mjs` (14.9 kB, import-statement)
 - `primitives-73976ecd.mjs` (4.2 kB, import-statement)
 - `guards-3573102b.mjs` (5.2 kB, import-statement)
 - `timezone-098c6d33.mjs` (107.9 kB, import-statement)
@@ -461,7 +461,7 @@ Each entry point and the total code it loads (including shared chunks).
 
 **Loads these chunks** (code-splitting):
 - `query-54b76748.d.mts` (3.7 kB, import-statement)
-- `index-635a11c1.d.mts` (291.8 kB, import-statement)
+- `index-635a11c1.d.mts` (292.8 kB, import-statement)
 - `form-58aa6a70.d.mts` (5.2 kB, import-statement)
 
 **Bundled modules** (sorted by contribution):
@@ -483,7 +483,7 @@ Each entry point and the total code it loads (including shared chunks).
 **Loads these chunks** (code-splitting):
 - `query-c731f895.mjs` (21.6 kB, import-statement)
 - `guards-3573102b.mjs` (5.2 kB, import-statement)
-- `utilities-1f1f1e02.mjs` (14.4 kB, import-statement)
+- `utilities-1f1f1e02.mjs` (14.9 kB, import-statement)
 - `primitives-73976ecd.mjs` (4.2 kB, import-statement)
 - `basics-1041fc1c.mjs` (65.6 kB, import-statement)
 
@@ -500,12 +500,12 @@ Each entry point and the total code it loads (including shared chunks).
 ### Entry: `src/guards/index.d.ts`
 
 **Output file**: `guards/index.d.mts`
-**Bundle size**: 18.2 kB
+**Bundle size**: 18.7 kB
 
 **Loads these chunks** (code-splitting):
 - `miscellaneous-d4fa91fb.d.mts` (12.6 kB, import-statement)
 - `Color-7f6462ab.d.mts` (24.9 kB, import-statement)
-- `index-635a11c1.d.mts` (291.8 kB, import-statement)
+- `index-635a11c1.d.mts` (292.8 kB, import-statement)
 - `uuid-a3117c35.d.mts` (9.3 kB, import-statement)
 
 **Bundled modules** (sorted by contribution):
@@ -513,7 +513,7 @@ Each entry point and the total code it loads (including shared chunks).
 | Bytes | Module |
 |-------|--------|
 | 2.1 kB | `src/guards/index.d.ts` |
-| 1.5 kB | `src/guards/non-primitives.d.ts` |
+| 1.7 kB | `src/guards/non-primitives.d.ts` |
 | 922 B | `src/guards/primitives.d.ts` |
 | 661 B | `src/date/guards.d.ts` |
 | 481 B | `src/colors/guards.d.ts` |
@@ -528,7 +528,7 @@ Each entry point and the total code it loads (including shared chunks).
 **Loads these chunks** (code-splitting):
 - `primitives-73976ecd.mjs` (4.2 kB, import-statement)
 - `guards-5c838198.mjs` (5.8 kB, import-statement)
-- `utilities-1f1f1e02.mjs` (14.4 kB, import-statement)
+- `utilities-1f1f1e02.mjs` (14.9 kB, import-statement)
 - `guards-3573102b.mjs` (5.2 kB, import-statement)
 - `basics-1041fc1c.mjs` (65.6 kB, import-statement)
 - `guards-3372ffa3.mjs` (27.6 kB, import-statement)
@@ -541,7 +541,7 @@ Each entry point and the total code it loads (including shared chunks).
 **Loads these chunks** (code-splitting):
 - `uuid-a3117c35.d.mts` (9.3 kB, import-statement)
 - `hash-2b2d4c6d.d.mts` (6.4 kB, import-statement)
-- `index-635a11c1.d.mts` (291.8 kB, import-statement)
+- `index-635a11c1.d.mts` (292.8 kB, import-statement)
 - `basics-c17e7488.d.mts` (4.0 kB, import-statement)
 
 **Bundled modules** (sorted by contribution):
@@ -561,7 +561,7 @@ Each entry point and the total code it loads (including shared chunks).
 **Bundle size**: 30.3 kB
 
 **Loads these chunks** (code-splitting):
-- `utilities-1f1f1e02.mjs` (14.4 kB, import-statement)
+- `utilities-1f1f1e02.mjs` (14.9 kB, import-statement)
 - `primitives-73976ecd.mjs` (4.2 kB, import-statement)
 - `basics-1041fc1c.mjs` (65.6 kB, import-statement)
 - `parse-ade3c0ce.mjs` (6.2 kB, import-statement)
@@ -582,7 +582,7 @@ Each entry point and the total code it loads (including shared chunks).
 
 **Loads these chunks** (code-splitting):
 - `http-status-0a4380ff.d.mts` (3.6 kB, import-statement)
-- `index-635a11c1.d.mts` (291.8 kB, import-statement)
+- `index-635a11c1.d.mts` (292.8 kB, import-statement)
 
 **Bundled modules** (sorted by contribution):
 
@@ -615,7 +615,7 @@ Each entry point and the total code it loads (including shared chunks).
 - `basics-c17e7488.d.mts` (4.0 kB, import-statement)
 - `string-aafbf397.d.mts` (23.7 kB, import-statement)
 - `case-3606d821.d.mts` (16.8 kB, import-statement)
-- `index-635a11c1.d.mts` (291.8 kB, import-statement)
+- `index-635a11c1.d.mts` (292.8 kB, import-statement)
 - `miscellaneous-d4fa91fb.d.mts` (12.6 kB, import-statement)
 - `array-31811fb8.d.mts` (6.3 kB, import-statement)
 - `query-54b76748.d.mts` (3.7 kB, import-statement)
@@ -653,7 +653,7 @@ Each entry point and the total code it loads (including shared chunks).
 
 **Loads these chunks** (code-splitting):
 - `basics-1041fc1c.mjs` (65.6 kB, import-statement)
-- `utilities-1f1f1e02.mjs` (14.4 kB, import-statement)
+- `utilities-1f1f1e02.mjs` (14.9 kB, import-statement)
 - `primitives-73976ecd.mjs` (4.2 kB, import-statement)
 - `case-6fffe93e.mjs` (21.1 kB, import-statement)
 - `guards-3372ffa3.mjs` (27.6 kB, import-statement)
@@ -690,7 +690,7 @@ Each entry point and the total code it loads (including shared chunks).
 **Bundle size**: 5.2 kB
 
 **Loads these chunks** (code-splitting):
-- `index-635a11c1.d.mts` (291.8 kB, import-statement)
+- `index-635a11c1.d.mts` (292.8 kB, import-statement)
 
 **Bundled modules** (sorted by contribution):
 
@@ -733,7 +733,7 @@ Each entry point and the total code it loads (including shared chunks).
 
 **Loads these chunks** (code-splitting):
 - `primitives-73976ecd.mjs` (4.2 kB, import-statement)
-- `utilities-1f1f1e02.mjs` (14.4 kB, import-statement)
+- `utilities-1f1f1e02.mjs` (14.9 kB, import-statement)
 
 **Bundled modules** (sorted by contribution):
 
@@ -768,7 +768,7 @@ Each entry point and the total code it loads (including shared chunks).
 - `convert-8ccaa0f8.mjs` (14.3 kB, import-statement)
 - `css-colors-3ec627a6.mjs` (4.3 kB, import-statement)
 - `guards-5c838198.mjs` (5.8 kB, import-statement)
-- `utilities-1f1f1e02.mjs` (14.4 kB, import-statement)
+- `utilities-1f1f1e02.mjs` (14.9 kB, import-statement)
 - `primitives-73976ecd.mjs` (4.2 kB, import-statement)
 
 **Bundled modules** (sorted by contribution):
@@ -845,7 +845,7 @@ Each entry point and the total code it loads (including shared chunks).
 **Bundle size**: 3.0 kB
 
 **Loads these chunks** (code-splitting):
-- `index-635a11c1.d.mts` (291.8 kB, import-statement)
+- `index-635a11c1.d.mts` (292.8 kB, import-statement)
 
 ### Entry: `src/types/date.ts`
 
@@ -921,7 +921,7 @@ Each entry point and the total code it loads (including shared chunks).
 **Bundle size**: 1.7 kB
 
 **Loads these chunks** (code-splitting):
-- `index-635a11c1.d.mts` (291.8 kB, import-statement)
+- `index-635a11c1.d.mts` (292.8 kB, import-statement)
 
 ### Entry: `src/types/index.ts`
 
@@ -940,7 +940,7 @@ Each entry point and the total code it loads (including shared chunks).
 **Bundle size**: 1.9 kB
 
 **Loads these chunks** (code-splitting):
-- `index-635a11c1.d.mts` (291.8 kB, import-statement)
+- `index-635a11c1.d.mts` (292.8 kB, import-statement)
 
 ### Entry: `src/types/number.ts`
 
@@ -956,10 +956,10 @@ Each entry point and the total code it loads (including shared chunks).
 ### Entry: `src/types/object.d.ts`
 
 **Output file**: `types/object.d.mts`
-**Bundle size**: 2.0 kB
+**Bundle size**: 2.1 kB
 
 **Loads these chunks** (code-splitting):
-- `index-635a11c1.d.mts` (291.8 kB, import-statement)
+- `index-635a11c1.d.mts` (292.8 kB, import-statement)
 
 ### Entry: `src/types/object.ts`
 
@@ -970,7 +970,7 @@ Each entry point and the total code it loads (including shared chunks).
 
 | Bytes | Module |
 |-------|--------|
-| 14.9 kB | `src/types/object.ts` |
+| 15.3 kB | `src/types/object.ts` |
 
 ### Entry: `src/types/pluralizer.d.ts`
 
@@ -1032,10 +1032,10 @@ Each entry point and the total code it loads (including shared chunks).
 ### Entry: `src/types/utils.d.ts`
 
 **Output file**: `types/utils.d.mts`
-**Bundle size**: 2.6 kB
+**Bundle size**: 2.8 kB
 
 **Loads these chunks** (code-splitting):
-- `index-635a11c1.d.mts` (291.8 kB, import-statement)
+- `index-635a11c1.d.mts` (292.8 kB, import-statement)
 
 ### Entry: `src/types/utils.ts`
 
@@ -1046,7 +1046,7 @@ Each entry point and the total code it loads (including shared chunks).
 
 | Bytes | Module |
 |-------|--------|
-| 29.2 kB | `src/types/utils.ts` |
+| 29.8 kB | `src/types/utils.ts` |
 
 ### Entry: `src/types/verbalizer.d.ts`
 
@@ -1114,9 +1114,9 @@ Modules imported by many files. Extracting these to shared chunks may help.
 | 23 | `src/guards/non-primitives.ts` | `src/date/calculation.ts`, `src/date/utils.ts`, `src/form/convert.ts`, `src/hash/Signet.ts`, `src/string/anagram.ts`, `src/array/transform.ts`, `src/array/calc.ts`, `src/array/Finder.ts`, `src/object/convert.ts`, `src/stylog/helpers.ts`, `src/object/helpers.ts`, `src/array/sort.ts`, `src/utils/miscellaneous.ts`, `src/hash/helpers.ts`, `src/string/basics.ts`, `src/object/basics.ts`, `src/array/basics.ts`, `src/string/convert.ts`, `src/guards/index.ts`, `src/date/guards.ts`, `src/object/sanitize.ts`, `src/object/objectify.ts`, `src/guards/specials.ts` |
 | 14 | `src/number/utilities.ts` | `src/colors/Color.ts`, `src/converter/base.ts`, `src/converter/temp.ts`, `src/date/calculation.ts`, `src/date/utils.ts`, `src/number/basics.ts`, `src/number/Currency.ts`, `src/number/convert.ts`, `src/index.ts`, `src/pluralizer/Pluralizer.ts`, `src/object/helpers.ts`, `src/number/guards.ts`, `src/date/guards.ts`, `src/date/helpers.ts` |
 | 13 | `src/guards/specials.ts` | `src/hash/Cipher.ts`, `src/hash/TextCodec.ts`, `src/hash/index.ts`, `src/number/convert.ts`, `src/stylog/Stylog.ts`, `src/utils/miscellaneous.ts`, `src/hash/utils.ts`, `src/hash/helpers.ts`, `src/hash/uuid.ts`, `src/guards/index.ts`, `src/date/guards.ts`, `src/date/parse.ts`, `src/number/utilities.ts` |
+| 11 | `src/types/utils.d.ts` | `src/guards/non-primitives.d.ts`, `src/object/basics.d.ts`, `src/utils/Paginator.d.ts`, `src/types/converter.d.ts`, `src/types/form.d.ts`, `src/types/http-status.d.ts`, `src/types/object.d.ts`, `src/types/number.d.ts`, `src/types/date.d.ts`, `src/utils/miscellaneous.d.ts`, `src/types/string.d.ts` |
 | 11 | `src/types/number.d.ts` | `src/colors/initials.d.ts`, `src/colors/utils.d.ts`, `src/number/basics.d.ts`, `src/number/Currency.d.ts`, `src/number/percent.d.ts`, `src/number/convert.d.ts`, `src/number/utilities.d.ts`, `src/number/range.d.ts`, `src/colors/Color.d.ts`, `src/number/Unit.d.ts`, `src/types/date.d.ts` |
 | 10 | `src/converter/constants.ts` | `src/constants.ts`, `src/converter/base.ts`, `src/converter/area.ts`, `src/converter/data.ts`, `src/converter/length.ts`, `src/converter/mass.ts`, `src/converter/temp.ts`, `src/converter/time.ts`, `src/converter/volume.ts`, `src/converter/Converter.ts` |
-| 10 | `src/types/utils.d.ts` | `src/object/basics.d.ts`, `src/utils/Paginator.d.ts`, `src/types/converter.d.ts`, `src/types/form.d.ts`, `src/types/http-status.d.ts`, `src/types/object.d.ts`, `src/types/number.d.ts`, `src/types/date.d.ts`, `src/utils/miscellaneous.d.ts`, `src/types/string.d.ts` |
 | 9 | `src/types/converter.d.ts` | `src/converter/Converter.d.ts`, `src/converter/data.d.ts`, `src/converter/length.d.ts`, `src/converter/mass.d.ts`, `src/converter/temp.d.ts`, `src/converter/time.d.ts`, `src/converter/volume.d.ts`, `src/converter/base.d.ts`, `src/converter/area.d.ts` |
 | 8 | `src/converter/base.ts` | `src/converter/area.ts`, `src/converter/data.ts`, `src/converter/length.ts`, `src/converter/mass.ts`, `src/converter/temp.ts`, `src/converter/time.ts`, `src/converter/volume.ts`, `src/converter/Converter.ts` |
 | 8 | `src/types/colors.d.ts` | `src/colors/convert.d.ts`, `src/colors/initials.d.ts`, `src/colors/random.d.ts`, `src/colors/utils.d.ts`, `src/colors/guards.d.ts`, `src/stylog/utils.d.ts`, `src/colors/Color.d.ts`, `src/types/stylog.d.ts` |
@@ -1968,7 +1968,7 @@ Complete dependency information for each module.
 
 ### `src/guards/index.ts`
 
-- **Output contribution**: 2.3 kB
+- **Output contribution**: 2.4 kB
 - **Imported by** (2 files): `src/stylog/Stylog.ts` `src/form/guards.ts`
 - **Imports**:
   - `src/utils/miscellaneous.ts`
@@ -1985,15 +1985,16 @@ Complete dependency information for each module.
 
 ### `src/guards/non-primitives.d.ts`
 
-- **Output contribution**: 1.5 kB
+- **Output contribution**: 1.7 kB
 - **Imported by** (1 files): `src/guards/index.d.ts`
 - **Imports**:
   - `src/types/object.d.ts`
+  - `src/types/utils.d.ts`
   - `src/types/index.d.ts`
 
 ### `src/guards/non-primitives.ts`
 
-- **Output contribution**: 6.2 kB
+- **Output contribution**: 6.8 kB
 - **Imported by** (23 files): `src/date/calculation.ts` `src/date/utils.ts` `src/form/convert.ts` `src/hash/Signet.ts` `src/string/anagram.ts` `src/array/transform.ts` `src/array/calc.ts` `src/array/Finder.ts` `src/object/convert.ts` `src/stylog/helpers.ts` `src/object/helpers.ts` `src/array/sort.ts` `src/utils/miscellaneous.ts` `src/hash/helpers.ts` `src/string/basics.ts` `src/object/basics.ts` `src/array/basics.ts` `src/string/convert.ts` `src/guards/index.ts` `src/date/guards.ts` `src/object/sanitize.ts` `src/object/objectify.ts` `src/guards/specials.ts`
 - **Imports**:
   - `src/guards/primitives.ts`
@@ -2798,7 +2799,7 @@ Complete dependency information for each module.
 
 ### `src/types/converter.d.ts`
 
-- **Output contribution**: 2.0 kB
+- **Output contribution**: 1.9 kB
 - **Imported by** (9 files): `src/converter/Converter.d.ts` `src/converter/data.d.ts` `src/converter/length.d.ts` `src/converter/mass.d.ts` `src/converter/temp.d.ts` `src/converter/time.d.ts` `src/converter/volume.d.ts` `src/converter/base.d.ts` `src/converter/area.d.ts`
 - **Imports**:
   - `src/converter/data.d.ts`
@@ -2906,7 +2907,7 @@ Complete dependency information for each module.
 
 ### `src/types/object.d.ts`
 
-- **Output contribution**: 7.2 kB
+- **Output contribution**: 7.4 kB
 - **Imported by** (28 files): `src/form/convert.d.ts` `src/guards/non-primitives.d.ts` `src/hash/Signet.d.ts` `src/array/calc.d.ts` `src/array/Finder.d.ts` `src/array/sort.d.ts` `src/array/transform.d.ts` `src/object/basics.d.ts` `src/object/objectify.d.ts` `src/object/sanitize.d.ts` `src/object/convert.d.ts` `src/utils/xtras.d.ts` `src/converter/data.d.ts` `src/converter/length.d.ts` `src/converter/mass.d.ts` `src/converter/temp.d.ts` `src/converter/time.d.ts` `src/converter/volume.d.ts` `src/converter/area.d.ts` `src/types/array.d.ts` `src/types/form.d.ts` `src/types/hash.d.ts` `src/types/utils.d.ts` `src/types/index.d.ts` `src/array/basics.d.ts` `src/utils/miscellaneous.d.ts` `src/dom/query.d.ts` `src/types/string.d.ts`
 - **Imports**:
   - `src/object/countries.d.ts`
@@ -2915,7 +2916,7 @@ Complete dependency information for each module.
 
 ### `src/types/object.ts`
 
-- **Output contribution**: 14.9 kB
+- **Output contribution**: 15.3 kB
 - **Imported by**: (entry point or orphan)
 
 ### `src/types/pluralizer.d.ts`
@@ -2932,7 +2933,7 @@ Complete dependency information for each module.
 
 ### `src/types/string.d.ts`
 
-- **Output contribution**: 6.2 kB
+- **Output contribution**: 6.3 kB
 - **Imported by** (7 files): `src/string/anagram.d.ts` `src/string/convert.d.ts` `src/string/diff.d.ts` `src/string/basics.d.ts` `src/string/case.d.ts` `src/types/form.d.ts` `src/dom/query.d.ts`
 - **Imports**:
   - `src/string/constants.d.ts`
@@ -2961,15 +2962,15 @@ Complete dependency information for each module.
 
 ### `src/types/utils.d.ts`
 
-- **Output contribution**: 8.0 kB
-- **Imported by** (10 files): `src/object/basics.d.ts` `src/utils/Paginator.d.ts` `src/types/converter.d.ts` `src/types/form.d.ts` `src/types/http-status.d.ts` `src/types/object.d.ts` `src/types/number.d.ts` `src/types/date.d.ts` `src/utils/miscellaneous.d.ts` `src/types/string.d.ts`
+- **Output contribution**: 8.6 kB
+- **Imported by** (11 files): `src/guards/non-primitives.d.ts` `src/object/basics.d.ts` `src/utils/Paginator.d.ts` `src/types/converter.d.ts` `src/types/form.d.ts` `src/types/http-status.d.ts` `src/types/object.d.ts` `src/types/number.d.ts` `src/types/date.d.ts` `src/utils/miscellaneous.d.ts` `src/types/string.d.ts`
 - **Imports**:
   - `src/types/object.d.ts`
   - `src/types/index.d.ts`
 
 ### `src/types/utils.ts`
 
-- **Output contribution**: 29.2 kB
+- **Output contribution**: 29.8 kB
 - **Imported by**: (entry point or orphan)
 
 ### `src/types/verbalizer.d.ts`
@@ -3081,7 +3082,7 @@ This section contains raw, grep-friendly data. Use these patterns:
 [MODULE: src/http-status/constants.ts]
 [OUTPUT_BYTES: src/http-status/constants.ts = 47471 bytes]
 [MODULE: src/types/utils.ts]
-[OUTPUT_BYTES: src/types/utils.ts = 29879 bytes]
+[OUTPUT_BYTES: src/types/utils.ts = 30497 bytes]
 [MODULE: src/colors/Color.ts]
 [OUTPUT_BYTES: src/colors/Color.ts = 27767 bytes]
 [MODULE: src/hash/utils.ts]
@@ -3100,12 +3101,12 @@ This section contains raw, grep-friendly data. Use these patterns:
 [OUTPUT_BYTES: src/string/convert.ts = 19269 bytes]
 [MODULE: src/types/date.ts]
 [OUTPUT_BYTES: src/types/date.ts = 17453 bytes]
+[MODULE: src/types/object.ts]
+[OUTPUT_BYTES: src/types/object.ts = 15656 bytes]
 [MODULE: src/utils/miscellaneous.ts]
 [OUTPUT_BYTES: src/utils/miscellaneous.ts = 15436 bytes]
 [MODULE: src/date/utils.ts]
 [OUTPUT_BYTES: src/date/utils.ts = 15325 bytes]
-[MODULE: src/types/object.ts]
-[OUTPUT_BYTES: src/types/object.ts = 15305 bytes]
 [MODULE: src/date/timezone.d.ts]
 [OUTPUT_BYTES: src/date/timezone.d.ts = 15249 bytes]
 [MODULE: src/colors/convert.ts]
@@ -3138,10 +3139,10 @@ This section contains raw, grep-friendly data. Use these patterns:
 [OUTPUT_BYTES: src/hash/uuid.ts = 9285 bytes]
 [MODULE: src/types/date.d.ts]
 [OUTPUT_BYTES: src/types/date.d.ts = 8960 bytes]
+[MODULE: src/types/utils.d.ts]
+[OUTPUT_BYTES: src/types/utils.d.ts = 8812 bytes]
 [MODULE: src/pluralizer/rules.ts]
 [OUTPUT_BYTES: src/pluralizer/rules.ts = 8744 bytes]
-[MODULE: src/types/utils.d.ts]
-[OUTPUT_BYTES: src/types/utils.d.ts = 8229 bytes]
 [MODULE: src/utils/Paginator.ts]
 [OUTPUT_BYTES: src/utils/Paginator.ts = 7953 bytes]
 [MODULE: src/types/index.ts]
@@ -3149,9 +3150,11 @@ This section contains raw, grep-friendly data. Use these patterns:
 [MODULE: src/converter/base.ts]
 [OUTPUT_BYTES: src/converter/base.ts = 7685 bytes]
 [MODULE: src/types/object.d.ts]
-[OUTPUT_BYTES: src/types/object.d.ts = 7342 bytes]
+[OUTPUT_BYTES: src/types/object.d.ts = 7624 bytes]
 [MODULE: src/object/convert.ts]
 [OUTPUT_BYTES: src/object/convert.ts = 7115 bytes]
+[MODULE: src/guards/non-primitives.ts]
+[OUTPUT_BYTES: src/guards/non-primitives.ts = 7009 bytes]
 [MODULE: src/index.ts]
 [OUTPUT_BYTES: src/index.ts = 6896 bytes]
 [MODULE: src/date/constants.ts]
@@ -3165,11 +3168,9 @@ This section contains raw, grep-friendly data. Use these patterns:
 [MODULE: src/hash/TextCodec.ts]
 [OUTPUT_BYTES: src/hash/TextCodec.ts = 6439 bytes]
 [MODULE: src/types/string.d.ts]
-[OUTPUT_BYTES: src/types/string.d.ts = 6377 bytes]
+[OUTPUT_BYTES: src/types/string.d.ts = 6430 bytes]
 [MODULE: src/http-status/HttpStatus.ts]
 [OUTPUT_BYTES: src/http-status/HttpStatus.ts = 6373 bytes]
-[MODULE: src/guards/non-primitives.ts]
-[OUTPUT_BYTES: src/guards/non-primitives.ts = 6370 bytes]
 [MODULE: src/number/Currency.ts]
 [OUTPUT_BYTES: src/number/Currency.ts = 6329 bytes]
 [MODULE: src/colors/utils.ts]
@@ -3235,7 +3236,7 @@ This section contains raw, grep-friendly data. Use these patterns:
 [MODULE: src/number/range.ts]
 [OUTPUT_BYTES: src/number/range.ts = 3677 bytes]
 [MODULE: src/types/number.d.ts]
-[OUTPUT_BYTES: src/types/number.d.ts = 3602 bytes]
+[OUTPUT_BYTES: src/types/number.d.ts = 3562 bytes]
 [MODULE: src/array/basics.ts]
 [OUTPUT_BYTES: src/array/basics.ts = 3300 bytes]
 [MODULE: src/dom/storage.ts]
@@ -3266,20 +3267,20 @@ This section contains raw, grep-friendly data. Use these patterns:
 [OUTPUT_BYTES: src/stylog/utils.ts = 2467 bytes]
 [MODULE: src/dom/utils.ts]
 [OUTPUT_BYTES: src/dom/utils.ts = 2457 bytes]
+[MODULE: src/guards/index.ts]
+[OUTPUT_BYTES: src/guards/index.ts = 2417 bytes]
 [MODULE: src/number/fibonacci.ts]
 [OUTPUT_BYTES: src/number/fibonacci.ts = 2396 bytes]
-[MODULE: src/guards/index.ts]
-[OUTPUT_BYTES: src/guards/index.ts = 2392 bytes]
 [MODULE: src/utils/xtras.ts]
 [OUTPUT_BYTES: src/utils/xtras.ts = 2335 bytes]
 [MODULE: src/date/parse.ts]
 [OUTPUT_BYTES: src/date/parse.ts = 2279 bytes]
 [MODULE: src/types/colors.d.ts]
-[OUTPUT_BYTES: src/types/colors.d.ts = 2252 bytes]
+[OUTPUT_BYTES: src/types/colors.d.ts = 2242 bytes]
 [MODULE: src/converter/Converter.ts]
 [OUTPUT_BYTES: src/converter/Converter.ts = 2188 bytes]
 [MODULE: src/guards/index.d.ts]
-[OUTPUT_BYTES: src/guards/index.d.ts = 2163 bytes]
+[OUTPUT_BYTES: src/guards/index.d.ts = 2187 bytes]
 [MODULE: src/date/greet.ts]
 [OUTPUT_BYTES: src/date/greet.ts = 2154 bytes]
 [MODULE: src/http-status/constants.d.ts]
@@ -3289,7 +3290,7 @@ This section contains raw, grep-friendly data. Use these patterns:
 [MODULE: src/string/utilities.ts]
 [OUTPUT_BYTES: src/string/utilities.ts = 2019 bytes]
 [MODULE: src/types/converter.d.ts]
-[OUTPUT_BYTES: src/types/converter.d.ts = 2012 bytes]
+[OUTPUT_BYTES: src/types/converter.d.ts = 1995 bytes]
 [MODULE: src/types/hash.d.ts]
 [OUTPUT_BYTES: src/types/hash.d.ts = 1980 bytes]
 [MODULE: src/number/helpers.ts]
@@ -3304,6 +3305,8 @@ This section contains raw, grep-friendly data. Use these patterns:
 [OUTPUT_BYTES: src/stylog/helpers.ts = 1805 bytes]
 [MODULE: src/utils/miscellaneous.d.ts]
 [OUTPUT_BYTES: src/utils/miscellaneous.d.ts = 1773 bytes]
+[MODULE: src/guards/non-primitives.d.ts]
+[OUTPUT_BYTES: src/guards/non-primitives.d.ts = 1731 bytes]
 [MODULE: src/converter/constants.ts]
 [OUTPUT_BYTES: src/converter/constants.ts = 1724 bytes]
 [MODULE: src/date/calculation.ts]
@@ -3320,8 +3323,6 @@ This section contains raw, grep-friendly data. Use these patterns:
 [OUTPUT_BYTES: src/types/stylog.ts = 1579 bytes]
 [MODULE: src/colors/convert.d.ts]
 [OUTPUT_BYTES: src/colors/convert.d.ts = 1578 bytes]
-[MODULE: src/guards/non-primitives.d.ts]
-[OUTPUT_BYTES: src/guards/non-primitives.d.ts = 1522 bytes]
 [MODULE: src/date/index.ts]
 [OUTPUT_BYTES: src/date/index.ts = 1393 bytes]
 [MODULE: src/date/index.d.ts]
@@ -3796,6 +3797,7 @@ This section contains raw, grep-friendly data. Use these patterns:
 [IMPORT: src/guards/index.ts -> src/guards/non-primitives.ts]
 [IMPORT: src/guards/index.ts -> src/guards/specials.ts]
 [IMPORT: src/guards/non-primitives.d.ts -> src/types/object.d.ts]
+[IMPORT: src/guards/non-primitives.d.ts -> src/types/utils.d.ts]
 [IMPORT: src/guards/non-primitives.d.ts -> src/types/index.d.ts]
 [IMPORT: src/guards/non-primitives.ts -> src/guards/primitives.ts]
 [IMPORT: src/guards/primitives.d.ts -> src/types/index.d.ts]
@@ -4618,6 +4620,7 @@ This section contains raw, grep-friendly data. Use these patterns:
 [IMPORTED_BY: src/types/string.d.ts <- src/dom/query.d.ts]
 [IMPORTED_BY: src/types/stylog.d.ts <- src/stylog/utils.d.ts]
 [IMPORTED_BY: src/types/stylog.d.ts <- src/stylog/Stylog.d.ts]
+[IMPORTED_BY: src/types/utils.d.ts <- src/guards/non-primitives.d.ts]
 [IMPORTED_BY: src/types/utils.d.ts <- src/object/basics.d.ts]
 [IMPORTED_BY: src/types/utils.d.ts <- src/utils/Paginator.d.ts]
 [IMPORTED_BY: src/types/utils.d.ts <- src/types/converter.d.ts]
@@ -4661,8 +4664,8 @@ This section contains raw, grep-friendly data. Use these patterns:
 [ENTRY: src/date/index.ts -> date/index.mjs (17282 bytes)]
 [ENTRY: src/dom/index.d.ts -> dom/index.d.mts (8724 bytes)]
 [ENTRY: src/dom/index.ts -> dom/index.mjs (16466 bytes)]
-[ENTRY: src/guards/index.d.ts -> guards/index.d.mts (18639 bytes)]
-[ENTRY: src/guards/index.ts -> guards/index.mjs (4067 bytes)]
+[ENTRY: src/guards/index.d.ts -> guards/index.d.mts (19122 bytes)]
+[ENTRY: src/guards/index.ts -> guards/index.mjs (4120 bytes)]
 [ENTRY: src/hash/index.d.ts -> hash/index.d.mts (44624 bytes)]
 [ENTRY: src/hash/index.ts -> hash/index.mjs (31066 bytes)]
 [ENTRY: src/http-status/index.d.ts -> http-status/index.d.mts (5359 bytes)]
@@ -4693,7 +4696,7 @@ This section contains raw, grep-friendly data. Use these patterns:
 [ENTRY: src/types/index.ts -> types/index.mjs (621 bytes)]
 [ENTRY: src/types/number.d.ts -> types/number.d.mts (1932 bytes)]
 [ENTRY: src/types/number.ts -> types/number.mjs (621 bytes)]
-[ENTRY: src/types/object.d.ts -> types/object.d.mts (2043 bytes)]
+[ENTRY: src/types/object.d.ts -> types/object.d.mts (2105 bytes)]
 [ENTRY: src/types/object.ts -> types/object.mjs (621 bytes)]
 [ENTRY: src/types/pluralizer.d.ts -> types/pluralizer.d.mts (773 bytes)]
 [ENTRY: src/types/pluralizer.ts -> types/pluralizer.mjs (621 bytes)]
@@ -4701,7 +4704,7 @@ This section contains raw, grep-friendly data. Use these patterns:
 [ENTRY: src/types/string.ts -> types/string.mjs (621 bytes)]
 [ENTRY: src/types/stylog.d.ts -> types/stylog.d.mts (886 bytes)]
 [ENTRY: src/types/stylog.ts -> types/stylog.mjs (621 bytes)]
-[ENTRY: src/types/utils.d.ts -> types/utils.d.mts (2653 bytes)]
+[ENTRY: src/types/utils.d.ts -> types/utils.d.mts (2823 bytes)]
 [ENTRY: src/types/utils.ts -> types/utils.mjs (621 bytes)]
 [ENTRY: src/types/verbalizer.d.ts -> types/verbalizer.d.mts (947 bytes)]
 [ENTRY: src/types/verbalizer.ts -> types/verbalizer.mjs (621 bytes)]
@@ -4739,7 +4742,7 @@ This section contains raw, grep-friendly data. Use these patterns:
 [CHUNK: guards-5c838198.mjs (5972 bytes)]
 [CHUNK: hash-2b2d4c6d.d.mts (6527 bytes)]
 [CHUNK: http-status-0a4380ff.d.mts (3681 bytes)]
-[CHUNK: index-635a11c1.d.mts (298785 bytes)]
+[CHUNK: index-635a11c1.d.mts (299813 bytes)]
 [CHUNK: miscellaneous-d4fa91fb.d.mts (12859 bytes)]
 [CHUNK: parse-ade3c0ce.mjs (6323 bytes)]
 [CHUNK: pluralizer-8511e73d.d.mts (1478 bytes)]
@@ -4748,6 +4751,6 @@ This section contains raw, grep-friendly data. Use these patterns:
 [CHUNK: query-c731f895.mjs (22078 bytes)]
 [CHUNK: string-aafbf397.d.mts (24274 bytes)]
 [CHUNK: timezone-098c6d33.mjs (110515 bytes)]
-[CHUNK: utilities-1f1f1e02.mjs (14704 bytes)]
+[CHUNK: utilities-1f1f1e02.mjs (15244 bytes)]
 [CHUNK: uuid-a3117c35.d.mts (9548 bytes)]
 ```

@@ -10,7 +10,7 @@ Collection of type-safe utility functions for runtime type checking of objects (
 ### Import
 
 ```typescript
-import { isObject, isNotEmptyObject, isObjectWithKeys, isEmptyObject } from 'toolbox-x/guards';
+import { isObject, isNotEmptyObject, isObjectWithKeys, isObjectWithProperties, isEmptyObject } from 'toolbox-x/guards';
 ```
 
 ### Type Definitions
@@ -167,6 +167,70 @@ console.log(isObjectWithKeys({ [Symbol()]: 1 }, ['key'])); // false
 - Only checks for presence of keys, not their types
 - Combine with other guards for complete validation
 - Works with both string and symbol keys in the check
+
+### isObjectWithProperties
+
+Checks if a value is an object containing all specified properties, where each property value satisfies its corresponding type-guard function. Automatically narrows the object type with inferred property types.
+
+#### Signature
+
+```typescript
+isObjectWithProperties<Props extends TypeGuards>(value: unknown, props: Props): value is TypedObject<Props>
+```
+
+#### Examples
+
+```typescript pg
+import { isObjectWithProperties, isString, isNumber, isBoolean } from 'toolbox-x/guards';
+
+// Basic usage
+const value = { name: 'Alice', age: 30 };
+
+console.log(isObjectWithProperties(value, { name: isString, age: isNumber })); // true
+console.log(isObjectWithProperties(value, { name: isString, age: isString })); // false
+console.log(isObjectWithProperties(value, { email: isString }));               // false
+
+// With interface & automatic type narrowing
+interface Person {
+  name: string;
+  age: number;
+  active?: boolean;
+}
+
+function validatePerson(data: unknown): Person {
+  if (isObjectWithProperties(data, { name: isString, age: isNumber })) {
+    const { name, age } = data; // name is string, age is number
+    console.log(data);
+    return { name, age }; // data is narrowed to { name: string; age: number }
+  } else {
+    throw new TypeError('Invalid person data');
+  }
+}
+
+try {
+  validatePerson({ name: 'Alice', age: 30 });
+  validatePerson({ name: 'Alice', age: '30' });
+} catch (error) {
+  console.log(error)
+}
+
+// With custom type guards
+const isAdult = (val: unknown): val is number => isNumber(val) && val >= 18;
+
+console.log(isObjectWithProperties({ name: 'Alice', age: 30 }, { name: isString, age: isAdult })); // true
+console.log(isObjectWithProperties({ name: 'Bob', age: 15 }, { name: isString, age: isAdult }));   // false
+
+// Edge cases
+console.log(isObjectWithProperties({}, { any: isString }));              // false
+console.log(isObjectWithProperties(null, { key: isBoolean }));           // false
+console.log(isObjectWithProperties({ [Symbol()]: 1 }, { key: isNumber })); // false
+```
+
+#### Notes
+
+- Validates both property presence (`key in value`) and each property's value using its type guard
+- Automatically narrows the object to `TypedObject<Props>` with inferred types from each guard
+- Supports both built-in guards and custom `GuardFn` predicates
 
 ### isEmptyObject
 

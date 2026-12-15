@@ -10,10 +10,11 @@ Validates that all elements in an array match a specific type guard. Useful for 
 ### Signature
 
 ```typescript
-function isArrayOfType<T>(
-  value: unknown,
-  typeCheck: (item: unknown) => item is T
-): value is T[]
+function isArrayOfType<T>(value: unknown, typeCheck: GuardFn<T>): value is T[]
+```
+
+```ts
+type GuardFn<T = unknown> = (value: unknown) => value is T;
 ```
 
 ### Examples
@@ -75,10 +76,11 @@ import { isFirstElementOfType } from 'toolbox-x/guards';
 ### Signature
 
 ```ts
-function isFirstElementOfType<T>(
-    value: unknown,
-    typeCheck: (item: unknown) => item is T
-): value is T[]
+function isFirstElementOfType<T>(value: unknown, typeCheck: GuardFn<T>): value is T[]
+```
+
+```ts
+type GuardFn<T = unknown> = (value: unknown) => value is T;
 ```
 
 <Callout type="warning" title="Warning">

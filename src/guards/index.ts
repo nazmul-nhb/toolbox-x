@@ -32,6 +32,7 @@ export {
 	isNotEmptyObject as isValidObject,
 	isObject,
 	isObjectWithKeys,
+	isObjectWithProperties,
 	isPromise,
 	isRegExp,
 	isRegExp as isRegularExpression,
