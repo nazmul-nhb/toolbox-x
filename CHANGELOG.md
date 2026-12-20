@@ -4,6 +4,13 @@ All notable changes to **toolbox-x** will be documented in this file.
 
 > Auto-generated from git history using [changelog-maker](https://github.com/nodejs/changelog-maker).
 
+## [v2.8.1](https://github.com/nazmul-nhb/toolbox-x/releases/tag/v2.8.1) — 2026-12-20
+
+[Compare changes](https://github.com/nazmul-nhb/toolbox-x/compare/v2.8.0...v2.8.1)
+
+* \[[`b78c0adec3`](https://github.com/nazmul-nhb/toolbox-x/commit/b78c0adec3)] - 🛠️ chore: updated deps for optimized builds (Nazmul Hassan)
+* \[[`c276824ffc`](https://github.com/nazmul-nhb/toolbox-x/commit/c276824ffc)] - 📚 docs: updated CHANGELOG.md for v2.8.0 (github-actions\[bot])
+
 ## [v2.8.0](https://github.com/nazmul-nhb/toolbox-x/releases/tag/v2.8.0) — 2026-12-15
 
 [Compare changes](https://github.com/nazmul-nhb/toolbox-x/compare/v2.7.0...v2.8.0)
