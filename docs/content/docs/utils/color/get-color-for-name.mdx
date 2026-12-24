@@ -1,5 +1,5 @@
 ---
-title: Get Color For Name
+title: Get Color for Name
 description: Generates deterministic, visually distinct colors from strings, numbers, nested arrays, and plain objects.
 ---
 
@@ -96,7 +96,7 @@ console.log(getColorForName('Nazmul', { colorType: 'hsl' }));
 console.log(getColorForName('Nazmul', { colorType: 'hsl', opacity: 25 }));
 ```
 
-```ts pg tab="Seeding & Normalization"
+```ts pg tab="Customize Outputs"
 import { getColorForName } from 'toolbox-x/colors';
 
 // Shift the color space with any string or number seed
@@ -107,10 +107,6 @@ console.log(getColorForName('Alice', { seed: 42 }));
 console.log(getColorForName('  Alice  ', { caseSensitive: false, trim: true }));
 console.log(getColorForName('alice', { caseSensitive: false, trim: true }));
 // Both produce the exact same color
-```
-
-```ts pg tab="Custom Mappings & Palettes"
-import { getColorForName } from 'toolbox-x/colors';
 
 // Exact-match overrides (supports CSS color names and any valid ColorType)
 console.log(
@@ -133,10 +129,6 @@ console.log(
     alphabetColors: { a: '#FF0000', b: '#0000FF' },
   })
 );
-```
-
-```ts pg tab="HSL Ranges"
-import { getColorForName } from 'toolbox-x/colors';
 
 // Restrict generated colors to a cool ocean palette
 console.log(
@@ -162,7 +154,7 @@ console.log(
 | --- | --- | --- | --- | --- |
 | **`getColorForName`** | Hashes the **entire** string/number (`MurmurHash3` + `SplitMix32`) | Yes (pure, optional `seed`) | Preserves nested arrays & plain objects | Unique user/entity/tag colors with full format, opacity, and custom mapping control |
 | [getColorForInitial](./get-color-for-initial) | Maps only the **first character** (`A–Z`, `0–9`) to a fixed 36-color palette | Yes (fixed palette) | **Flattens** nested arrays into `Hex8[]` | Consistent initial-based avatar badges where `'Alice'` and `'Alex'` share a color |
-| [generateRandomColor](./random-color) | Generates a **random** color (`Math.random`) avoiding recent repeats | No (stateful history) | N/A (single color) | Dynamic UI highlights, charts, or placeholders where repeatability is not needed |
+| [generateRandomColor](./random-color) | Generates a **random** color avoiding recent repeats | No (stateful history) | N/A (single color) | Dynamic UI highlights, charts, or placeholders where repeatability is not needed |
 | [convertColorCode](./convert-color-code) | Converts an existing color between `Hex`, `Hex8`, `RGB`, `RGBA`, `HSL`, `HSLA` | Yes (exact conversion) | N/A (single color) | Transforming an existing color string between formats |
 
 ### Types
@@ -180,9 +172,9 @@ type ColorNameInput =
   | readonly ColorNameInput[]
   | { [key: string]: ColorNameInput };
 
-interface ColorNameOptions<Format extends ColorNameFormat = 'hex'> {
+interface ColorNameOptions<Format extends ColorNameFormat = 'hex', Opacity extends Maybe<Percent> = undefined> {
   colorType?: Format;
-  opacity?: Percent;
+  opacity?: Opacity;
   seed?: string | number;
   caseSensitive?: boolean;
   trim?: boolean;

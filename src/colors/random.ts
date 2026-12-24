@@ -74,7 +74,7 @@ export function generateRandomColor<C extends $ColorType = 'hex'>(
 			return hsl as RandomColor<C>;
 		case 'rgb':
 			return convertHslToRgb(...hslValues) as RandomColor<C>;
-		case 'hex':
+
 		default:
 			return convertHslToHex(...hslValues) as RandomColor<C>;
 	}
