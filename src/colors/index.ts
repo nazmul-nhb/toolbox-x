@@ -15,8 +15,8 @@ export {
 	convertRgbToHsl,
 	convertRgbToRgba,
 } from 'src/colors/convert';
-// ! Color Utilities
 export { getColorForInitial } from 'src/colors/initials';
+export { getColorForName } from 'src/colors/name';
 export {
 	generateRandomColor,
 	generateRandomColor as getRandomColor,

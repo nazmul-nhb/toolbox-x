@@ -1,16 +1,15 @@
 import { convertColorCode } from 'src/colors/convert';
 import { CSS_COLORS } from 'src/colors/css-colors';
-import { isHSL, isHSLA, isRGB, isRGBA } from 'src/colors/guards';
+import { isCSSColor, isHex6, isHex8, isHSL, isHSLA, isRGB, isRGBA } from 'src/colors/guards';
+import { _convertColorToOthers } from 'src/colors/helpers';
 import { generateRandomHSLColor } from 'src/colors/random';
 import {
 	extractAlphaColorValues,
 	extractSolidColorValues,
 	percentToHex,
 } from 'src/colors/utils';
-import { isNonEmptyString } from 'src/guards/primitives';
 import { clampNumber } from 'src/number/utilities';
 import type {
-	AlphaColors,
 	Analogous,
 	ColorType,
 	CSSColor,
@@ -20,7 +19,6 @@ import type {
 	HSLA,
 	RGB,
 	RGBA,
-	SolidColors,
 	Tetrad,
 	Triad,
 } from 'src/types/colors';
@@ -210,7 +208,7 @@ export class Color {
 				this.hsl = hsl;
 				this.hsla = hsla;
 			} else {
-				const colors = this.#convertColorToOthers($color);
+				const colors = _convertColorToOthers($color);
 
 				if ('hex8' in colors) {
 					const [r, g, b] = extractAlphaColorValues(colors.rgba);
@@ -661,7 +659,7 @@ export class Color {
 	 * @returns Boolean: `true` if it's a {@link Hex6} color, `false` if not.
 	 */
 	static isHex6(color: string): color is Hex6 {
-		return /^#[0-9A-Fa-f]{6}$/.test(color?.trim());
+		return isHex6(color);
 	}
 
 	/**
@@ -671,7 +669,7 @@ export class Color {
 	 * @returns Boolean: `true` if it's a {@link Hex8} color, `false` if not.
 	 */
 	static isHex8(color: string): color is Hex8 {
-		return /^#[0-9A-Fa-f]{8}$/.test(color?.trim());
+		return isHex8(color);
 	}
 
 	/**
@@ -725,38 +723,6 @@ export class Color {
 	 * @returns `true` if the color is a valid CSS color name, `false` otherwise.
 	 */
 	static isCSSColor(color: string): color is CSSColor {
-		return isNonEmptyString(color) && color in CSS_COLORS;
-	}
-
-	/**
-	 * @private Converts the given color to all other formats while preserving the original.
-	 *
-	 * @param color - The color to convert.
-	 * @returns An object containing `Hex`, `RGB`, and `HSL` representations.
-	 */
-	#convertColorToOthers(color: string): SolidColors | AlphaColors {
-		if (Color.isHex6(color)) {
-			const { rgb, hsl } = convertColorCode(color);
-			return { hex: color, rgb, hsl };
-		} else if (Color.isRGB(color)) {
-			const { hex, hsl } = convertColorCode(color);
-			return { hex, rgb: color, hsl };
-		} else if (Color.isHSL(color)) {
-			const { hex, rgb } = convertColorCode(color);
-			return { hex, rgb, hsl: color };
-		} else if (Color.isHex8(color)) {
-			const { rgba, hsla } = convertColorCode(color);
-			return { hex8: color, rgba, hsla };
-		} else if (Color.isRGBA(color)) {
-			const { hex8, hsla } = convertColorCode(color);
-			return { hex8, rgba: color, hsla };
-		} else if (Color.isHSLA(color)) {
-			const { hex8, rgba } = convertColorCode(color);
-			return { hex8, rgba, hsla: color };
-		}
-
-		throw new TypeError(`${color} is not a valid color!`, {
-			cause: 'Unrecognized Color Format',
-		});
+		return isCSSColor(color);
 	}
 }

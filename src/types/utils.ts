@@ -940,3 +940,25 @@ export type GetterNames<T> = {
 		? never
 		: IfEquals<{ [Q in P]: T[P] }, { -readonly [Q in P]: T[P] }, never, P>;
 }[keyof T];
+
+/**
+ * Recursively remaps occurrences of `Target` with `New` while preserving array and tuple structures.
+ */
+export type RemapElement<Source, Target, New> = Source extends Target
+	? New
+	: Source extends readonly unknown[]
+		? {
+				[Key in keyof Source]: RemapElement<Source[Key], Target, New>;
+			}
+		: Source;
+
+/**
+ * Recursively remaps occurrences of `Target` with `New` while preserving object structures.
+ */
+export type RemapProperties<Obj extends GenericObject, Target, New> = Obj extends Target
+	? New
+	: Obj extends GenericObject
+		? {
+				[Key in keyof Obj]: RemapProperties<Obj[Key], Target, New>;
+			}
+		: Obj;

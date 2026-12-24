@@ -1,4 +1,6 @@
-import type { AlphaValue, Hex, Hex8, HSL } from 'src/types/colors';
+import { convertColorCode } from 'src/colors/convert';
+import { isHex6, isHex8, isHSL, isHSLA, isRGB, isRGBA } from 'src/colors/guards';
+import type { AlphaColors, AlphaValue, Hex, Hex8, HSL, SolidColors } from 'src/types/colors';
 
 /**
  * * Applies an opacity value to a color string.
@@ -78,4 +80,36 @@ export function _isValidHue(value: number): boolean {
 /** @private Validates HSL percentage components (0–100). */
 export function _isValidPercentage(value: number): boolean {
 	return value >= 0 && value <= 100;
+}
+
+/**
+ * @private Converts the given color to all other formats while preserving the original.
+ *
+ * @param color - The color to convert.
+ * @returns An object containing `Hex`, `RGB`, and `HSL` representations.
+ */
+export function _convertColorToOthers(color: string): SolidColors | AlphaColors {
+	if (isHex6(color)) {
+		const { rgb, hsl } = convertColorCode(color);
+		return { hex: color, rgb, hsl };
+	} else if (isRGB(color)) {
+		const { hex, hsl } = convertColorCode(color);
+		return { hex, rgb: color, hsl };
+	} else if (isHSL(color)) {
+		const { hex, rgb } = convertColorCode(color);
+		return { hex, rgb, hsl: color };
+	} else if (isHex8(color)) {
+		const { rgba, hsla } = convertColorCode(color);
+		return { hex8: color, rgba, hsla };
+	} else if (isRGBA(color)) {
+		const { hex8, hsla } = convertColorCode(color);
+		return { hex8, rgba: color, hsla };
+	} else if (isHSLA(color)) {
+		const { hex8, rgba } = convertColorCode(color);
+		return { hex8, rgba, hsla: color };
+	}
+
+	throw new TypeError(`${color} is not a valid color!`, {
+		cause: 'Unrecognized Color Format',
+	});
 }

@@ -18,7 +18,7 @@ import type { Percent } from 'src/types/number';
 export function getColorForInitial(input: string | number, opacity?: Percent): Hex8;
 
 /**
- *  * Generates an array of hex (`Hex8` format) colors based on the first character (initial) of an array of strings/numbers or even nested arrays of strings/numbers.
+ * * Generates an array of hex (`Hex8` format) colors based on the first character (initial) of an array of strings/numbers or even nested arrays of strings/numbers.
  *
  * - For numbers, it uses 10 predefined colors (0-9).
  * - For letters, it uses 26 predefined colors (A-Z).
@@ -31,7 +31,7 @@ export function getColorForInitial(input: string | number, opacity?: Percent): H
 export function getColorForInitial(input: ColorInputArray, opacity?: Percent): Hex8[];
 
 /**
- *  * Generates a hex color (`Hex8` format) based on the first character (initial) of a string or number; or an array of hex colors based on the first character (initial) of an array of strings/numbers or even nested arrays of strings/numbers.
+ * * Generates a hex color (`Hex8` format) based on the first character (initial) of a string or number; or an array of hex colors based on the first character (initial) of an array of strings/numbers or even nested arrays of strings/numbers.
  *
  * - For numbers, it uses 10 predefined colors (0-9).
  * - For letters, it uses 26 predefined colors (A-Z).
@@ -94,6 +94,7 @@ export function getColorForInitial(
 			if (Array.isArray(el)) {
 				return getColorForInitial(el, opacity);
 			}
+
 			return getColorForInitial(el, opacity);
 		});
 	}

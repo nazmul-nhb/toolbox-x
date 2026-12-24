@@ -5,6 +5,7 @@ import {
 	_isValidPercentage,
 	_isValidRGBComponent,
 } from 'src/colors/helpers';
+import { isNonEmptyString } from 'src/guards/index';
 import type { CSSColor, Hex6, Hex8, HSL, HSLA, RGB, RGBA } from 'src/types/colors';
 
 /**
@@ -112,6 +113,6 @@ export function isHSLA(color: string): color is HSLA {
 }
 
 /** * Check if a string represents a valid `CSSColor`. */
-export function isCSSColor(value: string): value is CSSColor {
-	return value in CSS_COLORS;
+export function isCSSColor(value: unknown): value is CSSColor {
+	return isNonEmptyString(value) && value in CSS_COLORS;
 }

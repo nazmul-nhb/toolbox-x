@@ -1,6 +1,8 @@
 import type { Color } from 'src/colors/Color';
 import type { CSS_COLORS } from 'src/colors/css-colors';
-import type { Branded, Maybe } from 'src/types/index';
+import type { AdvancedTypes, Branded, Maybe, Primitive } from 'src/types/index';
+import type { Percent } from 'src/types/number';
+import type { GenericObject } from 'src/types/object';
 
 /** - A string, number for generating color. */
 export type ColorInput = string | number;
@@ -39,8 +41,7 @@ export type RGB = `rgb(${number}, ${number}, ${number})` | `rgb(${number},${numb
  * - L (Lightness): 0-100%
  */
 export type HSL =
-	| `hsl(${number}, ${number}%, ${number}%)`
-	| `hsl(${number},${number}%,${number}%)`;
+	`hsl(${number}, ${number}%, ${number}%)` | `hsl(${number},${number}%,${number}%)`;
 
 /**
  * * Represents a hexadecimal color code with optional alpha channel.
@@ -171,3 +172,110 @@ export type Tetrad = [Color, Color, Color, Color];
 
 /** CSS named color, also includes different response colors */
 export type CSSColor = keyof typeof CSS_COLORS;
+
+/** Supported output formats for `getColorForName`. */
+export type ColorNameFormat = $ColorType | 'hex8' | 'rgba' | 'hsla';
+
+/** Resolves the output color string type from the requested format and whether opacity is set. */
+export type ColorNameOutput<
+	Format extends ColorNameFormat = 'hex',
+	HasOpacity extends boolean = false,
+> = Format extends 'hex8'
+	? Hex8
+	: Format extends 'rgba'
+		? RGBA
+		: Format extends 'hsla'
+			? HSLA
+			: HasOpacity extends true
+				? Format extends 'rgb'
+					? RGBA
+					: Format extends 'hsl'
+						? HSLA
+						: Hex8
+				: Format extends 'rgb'
+					? RGB
+					: Format extends 'hsl'
+						? HSL
+						: Hex6;
+
+/** Supported recursive input types for `getColorForName`. */
+export type ColorNameInput =
+	Primitive | AdvancedTypes | readonly ColorNameInput[] | { [key: string]: ColorNameInput };
+
+/**
+ * Recursively transforms `string` and `number` values into the resolved color type,
+ * preserving nested array/tuple and object structures without flattening.
+ */
+export type ColorForName<
+	T,
+	Format extends ColorNameFormat = 'hex',
+	HasOpacity extends boolean = false,
+> = T extends string | number
+	? ColorNameOutput<Format, HasOpacity>
+	: T extends readonly (infer U)[]
+		? number extends T['length']
+			? ColorForName<U, Format, HasOpacity>[]
+			: { [K in keyof T]: ColorForName<T[K], Format, HasOpacity> }
+		: T extends AdvancedTypes
+			? T
+			: T extends GenericObject
+				? { [K in keyof T]: ColorForName<T[K], Format, HasOpacity> }
+				: T;
+
+export type RangeTuple = readonly [number, number];
+
+/** Configuration options for `getColorForName`. */
+export interface ColorNameOptions<
+	Format extends ColorNameFormat = 'hex',
+	Opacity extends Maybe<Percent> = undefined,
+> {
+	/**
+	 * Output color format. Defaults to `'hex'` (upgrades to `'hex8'`, `'rgba'`, or `'hsla'` when `opacity` is provided).
+	 */
+	colorType?: Format;
+	/**
+	 * Opacity percentage (`0` to `100`). When provided, `'hex'` -> `'hex8'`, `'rgb'` -> `'rgba'`, and `'hsl'` -> `'hsla'`.
+	 */
+	opacity?: Opacity;
+	/**
+	 * Optional seed (`string` or `number`) to deterministically shift the generated color space.
+	 */
+	seed?: string | number;
+	/**
+	 * Whether string matching and hashing are case-sensitive. Defaults to `true`.
+	 */
+	caseSensitive?: boolean;
+	/**
+	 * Whether to trim leading/trailing whitespace from strings before hashing. Defaults to `false`.
+	 */
+	trim?: boolean;
+	/**
+	 * Inclusive `[min, max]` hue range in degrees (`0`–`360`). Defaults to `[0, 360]`.
+	 */
+	hueRange?: RangeTuple;
+	/**
+	 * Inclusive `[min, max]` saturation percentage range (`0`–`100`). Defaults to `[45, 95]`.
+	 */
+	saturationRange?: RangeTuple;
+	/**
+	 * Inclusive `[min, max]` lightness percentage range (`0`–`100`). Defaults to `[30, 72]`.
+	 */
+	lightnessRange?: RangeTuple;
+	/**
+	 * Exact-match custom color overrides keyed by name/stringified number.
+	 */
+	customColors?: CustomColors;
+	/**
+	 * Custom character/alphabet color mapping (either a character-keyed record or a 26-color A–Z palette array).
+	 * Characters in the input are blended deterministically with position weighting.
+	 */
+	alphabetColors?: CustomColors | ColorPalette;
+	/**
+	 * Custom palette of colors to deterministically select from instead of generating HSL colors.
+	 */
+	palette?: ColorPalette;
+}
+
+export type CustomColors = Partial<Record<string, ColorType | CSSColor>>;
+
+export type ColorPalette = Array<ColorType | CSSColor>;
