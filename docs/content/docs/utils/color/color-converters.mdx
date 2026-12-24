@@ -32,7 +32,6 @@ function convertRgbToHsl(r: number, g: number, b: number): HSL
 import { convertRgbToHsl } from 'toolbox-x/colors';
 
 console.log(convertRgbToHsl(60, 105, 69)); 
-// Output: "hsl(130, 27%, 32%)"
 ```
 
 ---
@@ -48,7 +47,6 @@ function convertHslToHex(h: number, s: number, l: number): Hex6
 import { convertHslToHex } from 'toolbox-x/colors';
 
 console.log(convertHslToHex(130, 27, 32)); 
-// Output: "#3C6945"
 ```
 
 ### convertHexToHsl
@@ -60,7 +58,6 @@ function convertHexToHsl(hex: Hex6 | Hex): HSL
 import { convertHexToHsl } from 'toolbox-x/colors';
 
 console.log(convertHexToHsl('#3C6945')); 
-// Output: "hsl(130, 27%, 32%)"
 ```
 
 ---
@@ -76,7 +73,6 @@ function convertRgbToHex(r: number, g: number, b: number): Hex6
 import { convertRgbToHex } from 'toolbox-x/colors';
 
 console.log(convertRgbToHex(60, 105, 69)); 
-// Output: "#3C6945"
 ```
 
 ### convertHexToRgb
@@ -88,7 +84,6 @@ function convertHexToRgb(hex: Hex6 | Hex): RGB
 import { convertHexToRgb } from 'toolbox-x/colors';
 
 console.log(convertHexToRgb('#3C6945')); 
-// Output: "rgb(60, 105, 69)"
 ```
 
 ---
@@ -135,7 +130,8 @@ function convertHex8ToHsla(hex8: Hex8): HSLA
 ## Helper Utilities
 
 ### percentToHex
-Converts a percentage value ($0 \dots 100$) to a 2-digit hex string.
+Converts a percentage value (%) to a 2-digit hex string.
+
 ```typescript
 function percentToHex(percent: Percent): string
 ```

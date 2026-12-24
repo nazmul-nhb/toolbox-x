@@ -176,27 +176,20 @@ export type CSSColor = keyof typeof CSS_COLORS;
 /** Supported output formats for `getColorForName`. */
 export type ColorNameFormat = $ColorType | 'hex8' | 'rgba' | 'hsla';
 
+type ColorMap<O extends boolean = false> = {
+	hex: O extends true ? Hex8 : Hex6;
+	hex8: Hex8;
+	hsl: O extends true ? HSLA : HSL;
+	hsla: HSLA;
+	rgb: O extends true ? RGBA : RGB;
+	rgba: RGBA;
+};
+
 /** Resolves the output color string type from the requested format and whether opacity is set. */
 export type ColorNameOutput<
 	Format extends ColorNameFormat = 'hex',
-	HasOpacity extends boolean = false,
-> = Format extends 'hex8'
-	? Hex8
-	: Format extends 'rgba'
-		? RGBA
-		: Format extends 'hsla'
-			? HSLA
-			: HasOpacity extends true
-				? Format extends 'rgb'
-					? RGBA
-					: Format extends 'hsl'
-						? HSLA
-						: Hex8
-				: Format extends 'rgb'
-					? RGB
-					: Format extends 'hsl'
-						? HSL
-						: Hex6;
+	Opacity extends boolean = false,
+> = ColorMap<Opacity>[Format];
 
 /** Supported recursive input types for `getColorForName`. */
 export type ColorNameInput =
@@ -222,6 +215,9 @@ export type ColorForName<
 				? { [K in keyof T]: ColorForName<T[K], Format, HasOpacity> }
 				: T;
 
+/**
+ * Minimum and maximum of a range
+ */
 export type RangeTuple = readonly [number, number];
 
 /** Configuration options for `getColorForName`. */
@@ -276,6 +272,12 @@ export interface ColorNameOptions<
 	palette?: ColorPalette;
 }
 
+/**
+ * Record of different color types including css named colors
+ */
 export type CustomColors = Partial<Record<string, ColorType | CSSColor>>;
 
+/**
+ * Array of different color types including css named colors
+ */
 export type ColorPalette = Array<ColorType | CSSColor>;

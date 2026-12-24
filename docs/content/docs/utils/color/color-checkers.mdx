@@ -144,6 +144,29 @@ console.log(isHSLA('hsla(120, 100%, 50%, 0.5)')); // Output: true
 
 ---
 
+## isCSSColor
+
+Check if a string is a valid CSS color name.
+
+```ts pg
+import { isCSSColor } from 'toolbox-x/colors';
+
+console.log(isCSSColor('red')); // true
+console.log(isCSSColor('invalidColor')); // false
+```
+
+### Parameters
+
+| Parameter | Type      | Description      |
+| :-------- | :-------- | :--------------- |
+| `value`   | `unknown` | String to check. |
+
+### Returns
+
+- **`boolean`**: Whether the string is a valid CSS color.
+
+---
+
 ### Type Guards and Narrowing
 
 Because these functions are type guards, TypeScript will automatically narrow the type in conditional blocks:
@@ -160,5 +183,5 @@ if (isHex6(input)) {
 
 ### See Also
 
-- [Color converters](./color-converters) - Convert between HEX, RGB, and HSL formats.
+- [Color converters](./color-converters) - Convert between `HEX`, `RGB`, and `HSL` formats.
 - [Color class](/docs/classes/color) - Deep OOP-based color manipulation class.

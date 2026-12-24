@@ -5,7 +5,7 @@ description: Helper functions for styling console output, including validation, 
 
 ## Style Utilities
 
-The **style utilities** provide helper functions for working with styling, including color conversion, validation, type checking, and color support detection. These utilities are internally used in [`LogStyler`](../../classes/log-styler) and [`Stylog`](./stylog) but can also be used directly for custom styling needs.
+The **style utilities** provide helper functions for working with styling, including color conversion, validation, type checking, and color support detection. These utilities are internally used in [`LogStyler`](/docs/classes/log-styler) and [`Stylog`](./stylog) but can also be used directly for custom styling needs.
 
 ---
 
@@ -35,14 +35,16 @@ import { hexToAnsi } from 'toolbox-x/stylog';
 
 const [open, close] = hexToAnsi('#FF0000'); // red foreground
 const [bgOpen, bgClose] = hexToAnsi('#0000FF', true); // blue background
+
+console.log({ open, close, bgOpen, bgClose });
 ```
 
 ##### Parameters
 
-| Parameter | Type | Description |
-| :--- | :--- | :--- |
-| `hex` | `Hex` | HEX color string (e.g., `#FF0000`). |
-| `isBg` | `boolean` (optional) | Whether to create background color. Defaults to `false`. |
+| Parameter | Type                 | Description                                              |
+| :-------- | :------------------- | :------------------------------------------------------- |
+| `hex`     | `Hex`                | HEX color string (e.g., `#FF0000`).                      |
+| `isBg`    | `boolean` (optional) | Whether to create background color. Defaults to `false`. |
 
 ##### Returns
 
@@ -59,16 +61,18 @@ import { rgbToAnsi } from 'toolbox-x/stylog';
 
 const [open, close] = rgbToAnsi(255, 0, 0); // red foreground
 const [bgOpen, bgClose] = rgbToAnsi(0, 0, 255, true); // blue background
+
+console.log({ open, close, bgOpen, bgClose });
 ```
 
 ##### Parameters
 
-| Parameter | Type | Description |
-| :--- | :--- | :--- |
-| `r` | `number` | Red component (0-255). |
-| `g` | `number` | Green component (0-255). |
-| `b` | `number` | Blue component (0-255). |
-| `isBg` | `boolean` (optional) | Whether to create background color. Defaults to `false`. |
+| Parameter | Type                 | Description                                              |
+| :-------- | :------------------- | :------------------------------------------------------- |
+| `r`       | `number`             | Red component (0-255).                                   |
+| `g`       | `number`             | Green component (0-255).                                 |
+| `b`       | `number`             | Blue component (0-255).                                  |
+| `isBg`    | `boolean` (optional) | Whether to create background color. Defaults to `false`. |
 
 ##### Returns
 
@@ -89,6 +93,8 @@ import { detectColorSupport } from 'toolbox-x/stylog';
 
 const supportLevel = detectColorSupport();
 // 0 = none, 1 = basic (16 colors), 2 = 256 colors, 3 = truecolor
+
+console.log({ supportLevel });
 ```
 
 ##### Returns
@@ -114,9 +120,9 @@ console.log(isCSSColor('invalidColor')); // false
 
 ##### Parameters
 
-| Parameter | Type | Description |
-| :--- | :--- | :--- |
-| `value` | `string` | String to check. |
+| Parameter | Type      | Description      |
+| :-------- | :-------- | :--------------- |
+| `value`   | `unknown` | String to check. |
 
 ##### Returns
 
@@ -138,9 +144,9 @@ console.log(isBGColor('bgInvalid')); // false (invalid color)
 
 ##### Parameters
 
-| Parameter | Type | Description |
-| :--- | :--- | :--- |
-| `value` | `string` | String to check. |
+| Parameter | Type     | Description      |
+| :-------- | :------- | :--------------- |
+| `value`   | `string` | String to check. |
 
 ##### Returns
 
@@ -161,9 +167,9 @@ console.log(isTextStyle('invalidStyle')); // false
 
 ##### Parameters
 
-| Parameter | Type | Description |
-| :--- | :--- | :--- |
-| `value` | `string` | String to check. |
+| Parameter | Type     | Description      |
+| :-------- | :------- | :--------------- |
+| `value`   | `string` | String to check. |
 
 ##### Returns
 
@@ -253,6 +259,6 @@ if (isTextStyle('bold')) {
 
 ### See also
 
-- [**LogStyler class**](../../classes/log-styler) - Console styling class
+- [**LogStyler class**](/docs/classes/log-styler) - Console styling class
 - [**Stylog**](./stylog) - Chainable `LogStyler` wrapper
 - [**Color Conversion**](../color/color-converters) - Additional color utilities

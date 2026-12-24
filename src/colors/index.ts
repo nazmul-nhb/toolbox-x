@@ -15,6 +15,7 @@ export {
 	convertRgbToHsl,
 	convertRgbToRgba,
 } from 'src/colors/convert';
+export { isCSSColor, isHex6, isHex8, isHSL, isHSLA, isRGB, isRGBA } from 'src/colors/guards';
 export { getColorForInitial } from 'src/colors/initials';
 export { getColorForName } from 'src/colors/name';
 export {
@@ -24,7 +25,6 @@ export {
 	generateRandomHSLColor,
 	generateRandomHSLColor as getRandomHSL,
 } from 'src/colors/random';
-
 export {
 	applyOpacityToHex,
 	extractAlphaColorValues,

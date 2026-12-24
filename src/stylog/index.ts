@@ -1,3 +1,4 @@
+export { isCSSColor, isHex6, isHex8, isHSL, isHSLA, isRGB, isRGBA } from 'src/colors/guards';
 export { LogStyler, Stylog } from 'src/stylog/Stylog';
 export {
 	detectColorSupport,
