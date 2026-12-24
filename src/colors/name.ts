@@ -499,7 +499,7 @@ function _createNameColor<
  * // => { firstName: '#...', age: '#...', active: true }
  */
 export function getColorForName<
-	Color extends ColorNameInput,
+	const Color extends ColorNameInput,
 	Format extends ColorNameFormat = 'hex',
 	Opacity extends Maybe<Percent> = undefined,
 >(

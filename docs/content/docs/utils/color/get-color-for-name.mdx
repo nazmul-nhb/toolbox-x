@@ -1,0 +1,196 @@
+---
+title: Get Color For Name
+description: Generates deterministic, visually distinct colors from strings, numbers, nested arrays, and plain objects.
+---
+
+## getColorForName
+
+The `getColorForName` function generates deterministic, visually distinct colors by hashing the full content of a string or number—rather than only its first character. It recursively transforms nested arrays and plain objects while preserving their exact structure and leaving other primitives and built-in objects untouched.
+
+### Import
+
+```typescript
+import { getColorForName } from 'toolbox-x/colors';
+```
+
+### Function Signature
+
+```typescript
+function getColorForName(value: ColorNameInput, options?: ColorNameOptions): ColorForName
+```
+
+### Parameters
+
+- **`value`** (`ColorNameInput`): A string, number, nested array, or plain object to generate deterministic colors for.
+- **`options`** (`ColorNameOptions`, optional): Configuration options for output format, opacity, seeding, normalization, HSL ranges, and custom mappings:
+  - **`colorType`** (`'hex' | 'hex8' | 'rgb' | 'rgba' | 'hsl' | 'hsla'`): Output color format. Defaults to `'hex'` (automatically upgrades to `'hex8'`, `'rgba'`, or `'hsla'` when `opacity` is provided).
+  - **`opacity`** (`Percent`): Opacity percentage ($0 \dots 100$). Clamped to `0–100`.
+  - **`seed`** (`string | number`): Optional seed to deterministically shift the generated color space.
+  - **`caseSensitive`** (`boolean`): Whether matching and hashing are case-sensitive. Defaults to `true`.
+  - **`trim`** (`boolean`): Whether to trim leading/trailing whitespace from strings before hashing. Defaults to `false`.
+  - **`hueRange`** (`readonly [number, number]`): Inclusive `[min, max]` hue range in degrees (`0–360`). Defaults to `[0, 360]`.
+  - **`saturationRange`** (`readonly [number, number]`): Inclusive `[min, max]` saturation percentage range (`0–100`). Defaults to `[45, 95]`.
+  - **`lightnessRange`** (`readonly [number, number]`): Inclusive `[min, max]` lightness percentage range (`0–100`). Defaults to `[30, 72]`.
+  - **`customColors`** (`CustomColors`): Exact-match override map (`Partial<Record<string, ColorType | CSSColor>>`) keyed by name or stringified number.
+  - **`alphabetColors`** (`CustomColors | ColorPalette`): Custom character/alphabet mapping (either a character-keyed record or an `A–Z` palette array). Matched characters are blended deterministically with position weighting.
+  - **`palette`** (`ColorPalette`): Custom palette of colors to deterministically select from instead of generating HSL colors.
+
+### Return Value
+
+- **`ColorForName<T, Format, HasOpacity>`**:
+  - For `string | number`: returns the resolved color string (`Hex6` by default, or `Hex8` / `RGB` / `RGBA` / `HSL` / `HSLA` based on `colorType` and `opacity`).
+  - For arrays and tuples: returns an array/tuple with the **exact same nesting** (never flattened).
+  - For plain objects: returns a new object with the same keys and recursively transformed values.
+  - For other primitives (`boolean`, `null`, `undefined`, `bigint`, `symbol`) and built-ins (`Date`, `RegExp`, `Map`, `Set`): returned unchanged.
+
+### Example Usage
+
+```ts pg tab="Basic Usage"
+import { getColorForName } from 'toolbox-x/colors';
+
+// Same input always produces the same color
+console.log(getColorForName('Nazmul'));
+// Output: "#..." (Hex6)
+
+// Similar strings produce distinct colors
+console.log(getColorForName('Alice'));
+console.log(getColorForName('Alicia'));
+
+// Numbers and numeric strings are hashed distinctly
+console.log(getColorForName(42));
+console.log(getColorForName('42'));
+```
+
+```ts pg tab="Nested Arrays & Objects"
+import { getColorForName } from 'toolbox-x/colors';
+
+// Nested arrays are preserved (NOT flattened)
+console.log(getColorForName(['Alice', ['Bob', 42]]));
+// Output: ['#...', ['#...', '#...']]
+
+// Plain objects are processed recursively; non-string/number values stay untouched
+console.log(
+  getColorForName({
+    firstName: 'Nazmul',
+    age: 34,
+    active: true,
+    meta: { role: 'admin', tags: ['ts', 'utils'] },
+  })
+);
+// Output: { firstName: '#...', age: '#...', active: true, meta: { role: '#...', tags: ['#...', '#...'] } }
+```
+
+```ts pg tab="Formats & Opacity"
+import { getColorForName } from 'toolbox-x/colors';
+
+// Opacity upgrades 'hex' -> Hex8
+console.log(getColorForName('Nazmul', { opacity: 50 }));
+// Output: "#......80"
+
+// RGB / RGBA
+console.log(getColorForName('Nazmul', { colorType: 'rgb' }));
+console.log(getColorForName('Nazmul', { colorType: 'rgb', opacity: 50 }));
+
+// HSL / HSLA
+console.log(getColorForName('Nazmul', { colorType: 'hsl' }));
+console.log(getColorForName('Nazmul', { colorType: 'hsl', opacity: 25 }));
+```
+
+```ts pg tab="Seeding & Normalization"
+import { getColorForName } from 'toolbox-x/colors';
+
+// Shift the color space with any string or number seed
+console.log(getColorForName('Alice', { seed: 'avatars-v1' }));
+console.log(getColorForName('Alice', { seed: 42 }));
+
+// Case-insensitive and trimmed matching
+console.log(getColorForName('  Alice  ', { caseSensitive: false, trim: true }));
+console.log(getColorForName('alice', { caseSensitive: false, trim: true }));
+// Both produce the exact same color
+```
+
+```ts pg tab="Custom Mappings & Palettes"
+import { getColorForName } from 'toolbox-x/colors';
+
+// Exact-match overrides (supports CSS color names and any valid ColorType)
+console.log(
+  getColorForName(['admin', 'guest', 'Nazmul'], {
+    customColors: { admin: 'crimson', guest: '#64748B' },
+    opacity: 80,
+  })
+);
+
+// Deterministically pick from a curated palette
+console.log(
+  getColorForName('Nazmul', {
+    palette: ['#0EA5E9', '#10B981', '#F59E0B', '#EF4444'],
+  })
+);
+
+// Character-weighted blending with an alphabet map
+console.log(
+  getColorForName('ab', {
+    alphabetColors: { a: '#FF0000', b: '#0000FF' },
+  })
+);
+```
+
+```ts pg tab="HSL Ranges"
+import { getColorForName } from 'toolbox-x/colors';
+
+// Restrict generated colors to a cool ocean palette
+console.log(
+  getColorForName('Ocean', {
+    colorType: 'hsl',
+    hueRange: [185, 230],
+    saturationRange: [55, 85],
+    lightnessRange: [35, 60],
+  })
+);
+```
+
+### Notes
+
+- **Engine-Agnostic Algorithm**: Uses a pure 32-bit **MurmurHash3** (`x86_32`) over UTF-8 encoded Unicode code points followed by a **SplitMix32** PRNG to derive independent Hue, Saturation, and Lightness channels. Identical inputs produce identical colors across V8 (Node/Chrome), SpiderMonkey (Firefox), and JavaScriptCore (Safari/Bun).
+- **Precedence Order**: When multiple mapping options are provided, resolution follows this order: `customColors` → `palette` → `alphabetColors` → generated HSL color.
+- **Type Tagging**: Numbers and strings are prefixed internally (`n:` vs `s:`), and `-0` is distinguished from `0`, so `42` and `'42'` never collide.
+- **Structure Preservation**: Unlike `getColorForInitial`, nested arrays are never flattened and plain objects are recursively mapped while built-in objects (`Date`, `RegExp`, `Map`, `Set`) are left intact.
+
+### Related Color Utilities
+
+| Utility | Input / Behavior | Deterministic? | Array Handling | Primary Use Case |
+| --- | --- | --- | --- | --- |
+| **`getColorForName`** | Hashes the **entire** string/number (`MurmurHash3` + `SplitMix32`) | Yes (pure, optional `seed`) | Preserves nested arrays & plain objects | Unique user/entity/tag colors with full format, opacity, and custom mapping control |
+| [getColorForInitial](./get-color-for-initial) | Maps only the **first character** (`A–Z`, `0–9`) to a fixed 36-color palette | Yes (fixed palette) | **Flattens** nested arrays into `Hex8[]` | Consistent initial-based avatar badges where `'Alice'` and `'Alex'` share a color |
+| [generateRandomColor](./random-color) | Generates a **random** color (`Math.random`) avoiding recent repeats | No (stateful history) | N/A (single color) | Dynamic UI highlights, charts, or placeholders where repeatability is not needed |
+| [convertColorCode](./convert-color-code) | Converts an existing color between `Hex`, `Hex8`, `RGB`, `RGBA`, `HSL`, `HSLA` | Yes (exact conversion) | N/A (single color) | Transforming an existing color string between formats |
+
+### Types
+
+```typescript
+type ColorNameFormat = 'hex' | 'hex8' | 'rgb' | 'rgba' | 'hsl' | 'hsla';
+
+type CustomColors = Partial<Record<string, ColorType | CSSColor>>;
+
+type ColorPalette = readonly (ColorType | CSSColor)[];
+
+type ColorNameInput =
+  | Primitive
+  | AdvancedTypes
+  | readonly ColorNameInput[]
+  | { [key: string]: ColorNameInput };
+
+interface ColorNameOptions<Format extends ColorNameFormat = 'hex'> {
+  colorType?: Format;
+  opacity?: Percent;
+  seed?: string | number;
+  caseSensitive?: boolean;
+  trim?: boolean;
+  hueRange?: readonly [number, number];
+  saturationRange?: readonly [number, number];
+  lightnessRange?: readonly [number, number];
+  customColors?: CustomColors;
+  alphabetColors?: CustomColors | ColorPalette;
+  palette?: ColorPalette;
+}
+```

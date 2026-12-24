@@ -1,6 +1,7 @@
 {
 	"pages": [
 		"get-color-for-initial",
+		"get-color-for-name",
 		"random-color",
 		"color-checkers",
 		"color-converters",
