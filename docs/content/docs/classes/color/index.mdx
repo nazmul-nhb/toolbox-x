@@ -44,6 +44,43 @@ constructor(color?: ColorType | CSSColor);
 
 ---
 
+### `components()`
+
+Extracts the numeric color components as a tuple for the requested format (`rgb`, `rgba`, `hsl`, or `hsla`).
+
+#### Signature
+
+```typescript
+components<F extends ColorWithComponents = 'rgb'>(format?: F): ColorComponents<F>
+```
+
+#### Parameters
+
+| Parameter | Type                  | Description                                                                   |
+| :-------- | :-------------------- | :---------------------------------------------------------------------------- |
+| `format`  | `ColorWithComponents` | Target format (`'rgb'`, `'rgba'`, `'hsl'`, or `'hsla'`). Defaults to `'rgb'`. |
+
+#### Returns
+
+- **`ColorComponents<F>`**:
+  - `[number, number, number]` (`SolidValues`) when `format` is `'rgb'` or `'hsl'`.
+  - `[number, number, number, number]` (`AlphaValues`) when `format` is `'rgba'` or `'hsla'`.
+
+#### Example
+
+```ts pg
+import { Color } from 'toolbox-x/colors';
+
+const coral = new Color('coral');
+
+console.log(coral.components());       // [ 255, 127, 80 ]
+console.log(coral.components('rgba')); // [ 255, 127, 80, 1 ]
+console.log(coral.components('hsl'));  // [ 16, 100, 65.69 ]
+console.log(coral.components('hsla')); // [ 16, 100, 65.69, 1 ]
+```
+
+---
+
 ### Type Definitions
 
 #### Hex
@@ -104,7 +141,21 @@ type CSSColor = "black" | "silver" | "gray" | "white" | "maroon" | "red" | "purp
 #### Percent
 
 ```typescript
-type Percent = 0 | 1 | 2 | ... | 100; // 0-100
+type Percent = LooseLiteral<0 | 1 | 2 | ... | 100>; // 0-100
+```
+
+#### ColorWithComponents
+
+```typescript
+type ColorWithComponents = 'rgb' | 'rgba' | 'hsl' | 'hsla';
+```
+
+#### ColorComponents
+
+```typescript
+type ColorComponents<F extends ColorWithComponents = 'rgb'> = F extends 'rgba' | 'hsla'
+  ? [number, number, number, number]
+  : [number, number, number];
 ```
 
 ### Alias

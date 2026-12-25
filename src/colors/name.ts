@@ -16,6 +16,7 @@ import { isArray, isObject } from 'src/guards/non-primitives';
 import { isNumber, isString, isUndefined } from 'src/guards/primitives';
 import { clampNumber } from 'src/number/utilities';
 import type {
+	AlphabetColors,
 	ColorForName,
 	ColorNameFormat,
 	ColorNameInput,
@@ -334,7 +335,7 @@ function _lookupAlphabetColor(
  */
 function _resolveAlphabetMappedColor(
 	text: string,
-	alphabetColors: CustomColors | ColorPalette,
+	alphabetColors: AlphabetColors,
 	caseSensitive: boolean,
 	hash: number,
 	colorType: ColorNameFormat,
@@ -348,7 +349,11 @@ function _resolveAlphabetMappedColor(
 	let index = 0;
 
 	for (const char of text) {
-		const mapped = _lookupAlphabetColor(char, alphabetColors, caseSensitive);
+		const mapped = _lookupAlphabetColor(
+			char,
+			alphabetColors as CustomColors,
+			caseSensitive
+		);
 
 		if (!isUndefined(mapped)) {
 			const [r, g, b] = _resolveRgbTuple(mapped);

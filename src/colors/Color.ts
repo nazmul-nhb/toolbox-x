@@ -11,7 +11,9 @@ import {
 import { clampNumber } from 'src/number/utilities';
 import type {
 	Analogous,
+	ColorComponents,
 	ColorType,
+	ColorWithComponents,
 	CSSColor,
 	Hex6,
 	Hex8,
@@ -272,6 +274,14 @@ export class Color {
 		return this;
 	}
 
+	get [Symbol.toStringTag](): string {
+		return this.hex8;
+	}
+
+	get [Symbol.isConcatSpreadable](): boolean {
+		return true;
+	}
+
 	/**
 	 * @private Convert `Hex6` color format to `Hex8` by applying `100%` opacity.
 	 * @param hex `Hex6` color to convert to `Hex8`.
@@ -313,6 +323,32 @@ export class Color {
 		const cA = parseFloat(clampNumber(a, 0, 1).toFixed(2));
 
 		return new Color(`hsla(${nH}, ${cS}%, ${cL}%, ${cA})`);
+	}
+
+	/**
+	 * @instance Extracts numeric color components for the specified format (`rgb`, `rgba`, `hsl`, or `hsla`).
+	 *
+	 * @param format - Target color format to extract components from. Defaults to `'rgb'`.
+	 * @returns A 3-element tuple (`[number, number, number]`) for `'rgb'` / `'hsl'`, or a 4-element tuple (`[number, number, number, number]`) for `'rgba'` / `'hsla'`.
+	 *
+	 * @example
+	 * const color = new Color('rgba(255, 87, 51, 0.5)');
+	 * color.components();       // [255, 87, 51]
+	 * color.components('rgba'); // [255, 87, 51, 0.5]
+	 * color.components('hsl');  // [11, 100, 60]
+	 */
+	components<F extends ColorWithComponents = 'rgb'>(format?: F): ColorComponents<F> {
+		switch (format) {
+			case 'hsl':
+				return extractSolidColorValues(this.hsl) as ColorComponents<F>;
+			case 'hsla':
+				return extractAlphaColorValues(this.hsla) as ColorComponents<F>;
+			case 'rgba':
+				return extractAlphaColorValues(this.rgba) as ColorComponents<F>;
+
+			default:
+				return extractSolidColorValues(this.rgb) as ColorComponents<F>;
+		}
 	}
 
 	/**

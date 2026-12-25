@@ -1,17 +1,17 @@
-<!-- source-mtime: 2026-11-28T07:20:18.739Z -->
+<!-- source-mtime: 2026-12-25T13:48:37.191Z -->
 
 # Test Coverage Report (Summary)
 
-Generated: Sat, 28 Nov 2026 07:20:59 GMT
+Generated: Fri, 25 Dec 2026 13:48:37 GMT
 
 ## Overall
 
 | Metric     | Covered | Total | Coverage |
 | ---------- | ------: | ----: | -------: |
-| Statements |    3508 |  4025 |   87.15% |
-| Branches   |    2179 |  2796 |   77.93% |
-| Functions  |     800 |   897 |   89.18% |
-| Lines      |    3290 |  3744 |   87.87% |
+| Statements |    3662 |  4242 |   86.32% |
+| Branches   |    2279 |  2959 |   77.01% |
+| Functions  |     818 |   922 |   88.72% |
+| Lines      |    3441 |  3954 |   87.02% |
 
 ## Files
 
@@ -19,16 +19,17 @@ Generated: Sat, 28 Nov 2026 07:20:59 GMT
 | ----------------------------- | ---------: | -------: | --------: | ------: |
 | src/array/basics.ts           |     96.87% |   85.18% |   100.00% |  96.29% |
 | src/array/calc.ts             |     81.48% |   66.66% |   100.00% | 100.00% |
-| src/array/Finder.ts           |     94.73% |   81.95% |   100.00% |  95.32% |
+| src/array/Finder.ts           |     94.73% |   81.20% |   100.00% |  95.32% |
 | src/array/sort.ts             |     87.69% |   79.51% |   100.00% |  88.52% |
 | src/array/transform.ts        |     92.00% |   78.37% |    93.75% |  97.61% |
-| src/colors/Color.ts           |     99.39% |   92.10% |   100.00% |  99.37% |
+| src/colors/Color.ts           |     94.07% |   70.00% |    90.00% |  93.95% |
 | src/colors/convert.ts         |     89.05% |   84.84% |    88.23% |  88.54% |
 | src/colors/css-colors.ts      |    100.00% |  100.00% |   100.00% | 100.00% |
 | src/colors/guards.ts          |    100.00% |  100.00% |   100.00% | 100.00% |
-| src/colors/helpers.ts         |     96.42% |   94.44% |   100.00% | 100.00% |
+| src/colors/helpers.ts         |     97.87% |   96.66% |   100.00% | 100.00% |
 | src/colors/initials.ts        |     92.85% |   90.90% |   100.00% |  92.59% |
-| src/colors/random.ts          |    100.00% |   92.30% |   100.00% | 100.00% |
+| src/colors/name.ts            |     74.64% |   65.97% |    94.44% |  75.37% |
+| src/colors/random.ts          |    100.00% |   91.66% |   100.00% | 100.00% |
 | src/colors/utils.ts           |     68.42% |   50.00% |   100.00% |  68.42% |
 | src/converter/area.ts         |     46.15% |  100.00% |    36.36% |  46.15% |
 | src/converter/base.ts         |     87.03% |  100.00% |    70.83% |  86.79% |
@@ -52,7 +53,7 @@ Generated: Sat, 28 Nov 2026 07:20:59 GMT
 | src/form/convert.ts           |     62.85% |   51.40% |    80.00% |  63.04% |
 | src/form/guards.ts            |     80.00% |   80.00% |   100.00% |  78.57% |
 | src/form/transform.ts         |     69.44% |   50.00% |   100.00% |  69.44% |
-| src/guards/non-primitives.ts  |    100.00% |  100.00% |   100.00% | 100.00% |
+| src/guards/non-primitives.ts  |     92.59% |   85.18% |    90.47% |  92.00% |
 | src/guards/primitives.ts      |    100.00% |  100.00% |   100.00% | 100.00% |
 | src/guards/specials.ts        |    100.00% |   93.33% |   100.00% | 100.00% |
 | src/hash/Cipher.ts            |     93.33% |   75.00% |   100.00% |  97.36% |
@@ -102,13 +103,13 @@ Generated: Sat, 28 Nov 2026 07:20:59 GMT
 
 | Module      | Files | Statements | Branches | Functions |   Lines |
 | ----------- | ----: | ---------: | -------: | --------: | ------: |
-| array       |     5 |     90.55% |   78.33% |    98.75% |  95.55% |
-| colors      |     8 |     93.27% |   88.07% |    98.53% |  93.61% |
+| array       |     5 |     90.55% |   78.18% |    98.75% |  95.55% |
+| colors      |     9 |     90.77% |   83.34% |    96.96% |  90.99% |
 | converter   |     9 |     66.70% |   95.24% |    59.25% |  66.67% |
 | date        |     7 |     87.44% |   80.77% |    93.88% |  90.03% |
 | dom         |     3 |     68.03% |   71.41% |    91.67% |  68.03% |
 | form        |     3 |     70.76% |   60.47% |    93.33% |  70.35% |
-| guards      |     3 |    100.00% |   97.78% |   100.00% | 100.00% |
+| guards      |     3 |     97.53% |   92.84% |    96.82% |  97.33% |
 | hash        |     7 |     88.47% |   74.24% |    92.61% |  90.56% |
 | http-status |     1 |    100.00% |   83.33% |   100.00% | 100.00% |
 | number      |    11 |     97.47% |   91.28% |   100.00% |  97.47% |
@@ -145,7 +146,6 @@ Generated: Sat, 28 Nov 2026 07:20:59 GMT
 | src/converter/length.ts       |    100.00% |
 | src/date/calculation.ts       |    100.00% |
 | src/date/timezone.ts          |    100.00% |
-| src/guards/non-primitives.ts  |    100.00% |
 | src/guards/primitives.ts      |    100.00% |
 | src/guards/specials.ts        |    100.00% |
 | src/http-status/HttpStatus.ts |    100.00% |
@@ -167,9 +167,9 @@ Generated: Sat, 28 Nov 2026 07:20:59 GMT
 
 | Range  | Files |
 | ------ | ----: |
-| 100%   |    24 |
-| 95–99% |    13 |
-| 90–94% |    11 |
+| 100%   |    23 |
+| 95–99% |    12 |
+| 90–94% |    13 |
 | 80–89% |    12 |
-| 70–79% |     4 |
+| 70–79% |     5 |
 | <70%   |    16 |

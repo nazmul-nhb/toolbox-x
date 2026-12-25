@@ -114,3 +114,55 @@ console.log(+red);
 const semi = new Color("rgba(255, 0, 0, 0.5)");
 console.log(+semi); 
 ```  
+
+---
+
+### `[Symbol.toStringTag]`
+
+Returns the `Hex8` representation as the custom type tag when inspected with `Object.prototype.toString.call(color)`.
+
+#### Signature
+
+```typescript
+get [Symbol.toStringTag](): string
+```
+
+#### Returns
+
+- **`string`**: The `Hex8` representation of the color (e.g., `#FF0000FF`), producing `[object #FF0000FF]` from `Object.prototype.toString.call(color)`.
+
+#### Example
+
+```ts pg
+import { Color } from 'toolbox-x/colors';
+
+const red = new Color("#ff0000");
+console.log(Object.prototype.toString.call(red));
+// Output: "[object #FF0000FF]"
+```
+
+---
+
+### `[Symbol.isConcatSpreadable]`
+
+Marks `Color` instances as spreadable when passed to `Array.prototype.concat()`, allowing them to be concatenated directly into arrays.
+
+#### Signature
+
+```typescript
+get [Symbol.isConcatSpreadable](): boolean
+```
+
+#### Returns
+
+- **`boolean`**: Always returns `true`.
+
+#### Example
+
+```ts pg
+import { Color } from 'toolbox-x/colors';
+
+const red = new Color("#ff0000");
+const items = ["prefix"].concat(red as unknown as string[]);
+console.log(items);
+```

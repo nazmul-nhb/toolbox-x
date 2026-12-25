@@ -122,6 +122,18 @@ export type SolidValues = [number, number, number];
 export type AlphaValues = [number, number, number, number];
 
 /**
+ * Names of the colors with color components `RGB/A` or `HSL/A`
+ */
+export type ColorWithComponents = 'rgb' | 'rgba' | 'hsl' | 'hsla';
+
+/**
+ * Extract tuple of color components based on color format
+ */
+export type ColorComponents<F extends ColorWithComponents = 'rgb'> = F extends 'rgba' | 'hsla'
+	? AlphaValues
+	: SolidValues;
+
+/**
  * * Represents the converted color formats for a given color type.
  *
  * - If the input is `Hex`, the output includes `RGB` and `HSL`.
@@ -279,12 +291,15 @@ export interface ColorNameOptions<
 	 * Custom character/alphabet color mapping (either a character-keyed record or a 26-color A–Z palette array).
 	 * Characters in the input are blended deterministically with position weighting.
 	 */
-	alphabetColors?: CustomColors | ColorPalette;
+	alphabetColors?: AlphabetColors;
 	/**
 	 * Custom palette of colors to deterministically select from instead of generating HSL colors.
 	 */
-	palette?: ColorPalette;
+	palette?: ColorPalette | Readonly<ColorPalette>;
 }
+
+export type AlphabetColors =
+	CustomColors | ColorPalette | Readonly<CustomColors | ColorPalette>;
 
 /**
  * Record of different color types including css named colors
