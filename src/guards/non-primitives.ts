@@ -77,6 +77,19 @@ export function isObjectWithProperties<Props extends TypeGuards>(
 }
 
 /**
+ * * Checks whether a value is a plain object (`{}` or `Object.create(null)`),
+ * excluding built-ins like `Date`, `RegExp`, `Map`, `Set` and classes.
+ * @param value - The value to check.
+ * @returns `true` if the value is a plain JS object, otherwise `false`.
+ */
+export function isPlainObject(value: unknown): value is GenericObject {
+	if (!isObject(value)) return false;
+
+	const proto = Object.getPrototypeOf(value);
+	return proto === Object.prototype || proto === null;
+}
+
+/**
  * * Type guard to check if a value is an empty object.
  * @param value - The value to check.
  * @returns `true` if the value is an empty object, otherwise `false`.

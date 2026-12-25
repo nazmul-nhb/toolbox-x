@@ -1,8 +1,8 @@
-<!-- source-mtime: 2026-12-25T13:48:37.191Z -->
+<!-- source-mtime: 2026-12-25T14:00:32.520Z -->
 
 # Test Coverage Report (Summary)
 
-Generated: Fri, 25 Dec 2026 13:48:37 GMT
+Generated: Fri, 25 Dec 2026 14:00:32 GMT
 
 ## Overall
 
@@ -28,7 +28,7 @@ Generated: Fri, 25 Dec 2026 13:48:37 GMT
 | src/colors/guards.ts          |    100.00% |  100.00% |   100.00% | 100.00% |
 | src/colors/helpers.ts         |     97.87% |   96.66% |   100.00% | 100.00% |
 | src/colors/initials.ts        |     92.85% |   90.90% |   100.00% |  92.59% |
-| src/colors/name.ts            |     74.64% |   65.97% |    94.44% |  75.37% |
+| src/colors/name.ts            |     74.14% |   65.00% |    94.11% |  75.00% |
 | src/colors/random.ts          |    100.00% |   91.66% |   100.00% | 100.00% |
 | src/colors/utils.ts           |     68.42% |   50.00% |   100.00% |  68.42% |
 | src/converter/area.ts         |     46.15% |  100.00% |    36.36% |  46.15% |
@@ -53,7 +53,7 @@ Generated: Fri, 25 Dec 2026 13:48:37 GMT
 | src/form/convert.ts           |     62.85% |   51.40% |    80.00% |  63.04% |
 | src/form/guards.ts            |     80.00% |   80.00% |   100.00% |  78.57% |
 | src/form/transform.ts         |     69.44% |   50.00% |   100.00% |  69.44% |
-| src/guards/non-primitives.ts  |     92.59% |   85.18% |    90.47% |  92.00% |
+| src/guards/non-primitives.ts  |     93.54% |   87.09% |    90.90% |  92.85% |
 | src/guards/primitives.ts      |    100.00% |  100.00% |   100.00% | 100.00% |
 | src/guards/specials.ts        |    100.00% |   93.33% |   100.00% | 100.00% |
 | src/hash/Cipher.ts            |     93.33% |   75.00% |   100.00% |  97.36% |
@@ -104,12 +104,12 @@ Generated: Fri, 25 Dec 2026 13:48:37 GMT
 | Module      | Files | Statements | Branches | Functions |   Lines |
 | ----------- | ----: | ---------: | -------: | --------: | ------: |
 | array       |     5 |     90.55% |   78.18% |    98.75% |  95.55% |
-| colors      |     9 |     90.77% |   83.34% |    96.96% |  90.99% |
+| colors      |     9 |     90.71% |   83.23% |    96.93% |  90.94% |
 | converter   |     9 |     66.70% |   95.24% |    59.25% |  66.67% |
 | date        |     7 |     87.44% |   80.77% |    93.88% |  90.03% |
 | dom         |     3 |     68.03% |   71.41% |    91.67% |  68.03% |
 | form        |     3 |     70.76% |   60.47% |    93.33% |  70.35% |
-| guards      |     3 |     97.53% |   92.84% |    96.82% |  97.33% |
+| guards      |     3 |     97.85% |   93.47% |    96.97% |  97.62% |
 | hash        |     7 |     88.47% |   74.24% |    92.61% |  90.56% |
 | http-status |     1 |    100.00% |   83.33% |   100.00% | 100.00% |
 | number      |    11 |     97.47% |   91.28% |   100.00% |  97.47% |

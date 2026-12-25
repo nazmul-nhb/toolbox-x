@@ -33,6 +33,7 @@ export {
 	isObject,
 	isObjectWithKeys,
 	isObjectWithProperties,
+	isPlainObject,
 	isPromise,
 	isRegExp,
 	isRegExp as isRegularExpression,

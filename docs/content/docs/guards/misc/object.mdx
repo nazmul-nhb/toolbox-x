@@ -10,7 +10,14 @@ Collection of type-safe utility functions for runtime type checking of objects (
 ### Import
 
 ```typescript
-import { isObject, isNotEmptyObject, isObjectWithKeys, isObjectWithProperties, isEmptyObject } from 'toolbox-x/guards';
+import {
+  isObject,
+  isPlainObject,
+  isNotEmptyObject,
+  isObjectWithKeys,
+  isObjectWithProperties,
+  isEmptyObject,
+} from 'toolbox-x/guards';
 ```
 
 ### Type Definitions
@@ -65,6 +72,48 @@ if (isObject(config)) {
 - Returns `true` for any object type except arrays
 - Functions are intentionally excluded despite being objects
 - Properly handles edge cases like `Object.create(null)`
+
+### isPlainObject
+
+Determines if a value is a plain JavaScript object (`{}` or `Object.create(null)`), excluding arrays, `null`, functions, and built-in or class instances (such as `Date`, `RegExp`, `Map`, `Set`). Properly narrows the TypeScript type to `GenericObject`.
+
+#### Signature
+
+```typescript
+isPlainObject(value: unknown): value is GenericObject
+```
+
+#### Examples
+
+```typescript pg
+import { isPlainObject } from 'toolbox-x/guards';
+
+// Plain objects
+console.log(isPlainObject({}));                    // true
+console.log(isPlainObject({ key: 'value' }));      // true
+console.log(isPlainObject(Object.create(null)));   // true (null-prototype object)
+
+// Non-plain objects & primitives
+console.log(isPlainObject(new Date()));            // false
+console.log(isPlainObject(new Map()));             // false
+console.log(isPlainObject(/regex/));               // false
+console.log(isPlainObject([]));                    // false
+console.log(isPlainObject(null));                  // false
+console.log(isPlainObject(() => {}));              // false
+
+// Type narrowing
+const input: unknown = { theme: 'dark' };
+
+if (isPlainObject(input)) {
+  // input is narrowed to GenericObject
+  console.log(input.theme);
+}
+```
+
+#### Notes
+
+- Unlike `isObject`, returns `false` for built-in objects (`Date`, `RegExp`, `Map`, `Set`) and custom class instances
+- Checks that the prototype is strictly `Object.prototype` or `null` (`Object.create(null)`)
 
 ### isNotEmptyObject
 

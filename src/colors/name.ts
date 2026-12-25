@@ -12,7 +12,7 @@ import {
 	extractSolidColorValues,
 	percentToHex,
 } from 'src/colors/utils';
-import { isArray, isObject } from 'src/guards/non-primitives';
+import { isArray, isPlainObject } from 'src/guards/non-primitives';
 import { isNumber, isString, isUndefined } from 'src/guards/primitives';
 import { clampNumber } from 'src/number/utilities';
 import type {
@@ -36,23 +36,11 @@ import type {
 } from 'src/types/colors';
 import type { Maybe } from 'src/types/index';
 import type { Percent } from 'src/types/number';
-import type { StrictObject } from 'src/types/object';
 
 const UINT32_RANGE = 4294967296;
 const DEFAULT_HUE_RANGE: RangeTuple<0, 360> = [0, 360];
 const DEFAULT_SATURATION_RANGE: RangeTuple = [45, 95];
 const DEFAULT_LIGHTNESS_RANGE: RangeTuple = [30, 72];
-
-/**
- * Checks whether a value is a plain object (`{}` or `Object.create(null)`),
- * excluding built-ins like `Date`, `RegExp`, `Map`, and `Set`.
- */
-export function _isPlainObject(value: unknown): value is StrictObject {
-	if (!isObject(value)) return false;
-
-	const proto = Object.getPrototypeOf(value);
-	return proto === Object.prototype || proto === null;
-}
 
 /**
  * Clamps and normalizes a numeric `[min, max]` range.
@@ -520,7 +508,7 @@ export function getColorForName<
 			return input.map((item) => _transform(item));
 		}
 
-		if (_isPlainObject(input)) {
+		if (isPlainObject(input)) {
 			return Object.fromEntries(
 				Object.entries(input).map(([key, item]) => [key, _transform(item)])
 			);
