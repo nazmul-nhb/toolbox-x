@@ -4,6 +4,14 @@ All notable changes to **toolbox-x** will be documented in this file.
 
 > Auto-generated from git history using [changelog-maker](https://github.com/nodejs/changelog-maker).
 
+## [v2.9.0](https://github.com/nazmul-nhb/toolbox-x/releases/tag/v2.9.0) — 2026-12-25
+
+[Compare changes](https://github.com/nazmul-nhb/toolbox-x/compare/v2.8.10...v2.9.0)
+
+* \[[`1f821109c4`](https://github.com/nazmul-nhb/toolbox-x/commit/1f821109c4)] - ✨ feat(color): added new `Color` methods and updated docs (Nazmul Hassan)
+* \[[`674d18d23c`](https://github.com/nazmul-nhb/toolbox-x/commit/674d18d23c)] - 🔧 update: updated missing imports and docs (Nazmul Hassan)
+* \[[`fa7fbf53f1`](https://github.com/nazmul-nhb/toolbox-x/commit/fa7fbf53f1)] - 📚 docs: updated CHANGELOG.md for v2.8.10 (github-actions\[bot])
+
 ## [v2.8.10](https://github.com/nazmul-nhb/toolbox-x/releases/tag/v2.8.10) — 2026-12-24
 
 [Compare changes](https://github.com/nazmul-nhb/toolbox-x/compare/v2.8.1...v2.8.10)
