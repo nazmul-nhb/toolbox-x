@@ -18,7 +18,7 @@ This report helps identify bundle size issues, dependency bloat, and optimizatio
 | Metric | Value |
 |--------|-------|
 | Total output size | 1.4 MB |
-| Rendered modules (before minification) | 775.8 kB |
+| Rendered modules (before minification) | 780.3 kB |
 | Input modules | 230 |
 | Entry points | 58 |
 | Code-split chunks | 37 |
@@ -29,14 +29,14 @@ Rendered size measures module code after tree-shaking, before chunk-level transf
 
 | Rendered Bytes | % of Rendered Bytes | Module |
 |----------------|---------------------|--------|
-| 107.2 kB | 13.8% | `src/date/timezone.ts` |
+| 107.2 kB | 13.7% | `src/date/timezone.ts` |
 | 46.0 kB | 5.9% | `src/http-status/constants.ts` |
 | 23.9 kB | 3.1% | `src/object/countries.ts` |
 | 23.9 kB | 3.1% | `src/hash/utils.ts` |
-| 22.2 kB | 2.9% | `src/date/timezone.d.ts` |
+| 22.2 kB | 2.8% | `src/date/timezone.d.ts` |
+| 21.6 kB | 2.8% | `src/colors/Color.ts` |
 | 20.1 kB | 2.6% | `src/string/case.ts` |
 | 18.8 kB | 2.4% | `src/hash/Signet.ts` |
-| 17.9 kB | 2.3% | `src/colors/Color.ts` |
 | 16.0 kB | 2.1% | `src/stylog/Stylog.ts` |
 | 15.8 kB | 2.0% | `src/string/convert.ts` |
 | 11.6 kB | 1.5% | `src/date/utils.ts` |
@@ -49,7 +49,7 @@ Rendered size measures module code after tree-shaking, before chunk-level transf
 | 9.2 kB | 1.2% | `src/types/object.d.ts` |
 | 9.2 kB | 1.2% | `src/number/Unit.ts` |
 | 9.1 kB | 1.2% | `src/pluralizer/Pluralizer.ts` |
-| 9.0 kB | 1.2% | `src/number/basics.ts` |
+| 9.0 kB | 1.1% | `src/number/basics.ts` |
 | 8.6 kB | 1.1% | `src/array/Finder.ts` |
 | 8.1 kB | 1.0% | `src/number/constants.ts` |
 | 8.0 kB | 1.0% | `src/verbalizer/Verbalizer.ts` |
@@ -70,11 +70,11 @@ Rendered size measures module code after tree-shaking, before chunk-level transf
 | 5.4 kB | 0.7% | `src/object/sanitize.ts` |
 | 5.2 kB | 0.7% | `src/array/transform.ts` |
 | 5.0 kB | 0.6% | `src/date/seasons.ts` |
+| 4.8 kB | 0.6% | `src/types/colors.d.ts` |
 | 4.7 kB | 0.6% | `src/http-status/HttpStatus.ts` |
 | 4.6 kB | 0.6% | `src/hash/core.ts` |
 | 4.4 kB | 0.6% | `src/guards/specials.ts` |
-| 4.3 kB | 0.6% | `src/object/convert.ts` |
-| 4.3 kB | 0.5% | `src/types/colors.d.ts` |
+| 4.3 kB | 0.5% | `src/object/convert.ts` |
 | 4.1 kB | 0.5% | `src/date/guards.ts` |
 | 4.1 kB | 0.5% | `src/dom/query.ts` |
 | 4.0 kB | 0.5% | `src/string/basics.ts` |
@@ -83,8 +83,8 @@ Rendered size measures module code after tree-shaking, before chunk-level transf
 | 3.7 kB | 0.5% | `src/date/constants.ts` |
 | 3.7 kB | 0.5% | `src/converter/volume.ts` |
 | 3.7 kB | 0.5% | `src/colors/css-colors.ts` |
-| 3.6 kB | 0.5% | `src/object/basics.ts` |
 | 3.6 kB | 0.5% | `src/types/number.d.ts` |
+| 3.6 kB | 0.5% | `src/object/basics.ts` |
 | 3.5 kB | 0.5% | `src/colors/helpers.ts` |
 | 3.5 kB | 0.4% | `src/converter/temp.ts` |
 | 3.5 kB | 0.4% | `src/array/sort.ts` |
@@ -130,11 +130,11 @@ Rendered size measures module code after tree-shaking, before chunk-level transf
 | 1.7 kB | 0.2% | `src/date/utils.d.ts` |
 | 1.7 kB | 0.2% | `src/number/guards.ts` |
 | 1.7 kB | 0.2% | `src/utils/miscellaneous.d.ts` |
+| 1.5 kB | 0.2% | `src/colors/Color.d.ts` |
 | 1.4 kB | 0.2% | `src/string/guards.ts` |
 | 1.4 kB | 0.2% | `src/object/convert.d.ts` |
 | 1.4 kB | 0.2% | `src/object/objectify.d.ts` |
 | 1.3 kB | 0.2% | `src/string/constants.ts` |
-| 1.3 kB | 0.2% | `src/colors/Color.d.ts` |
 | 1.2 kB | 0.2% | `src/stylog/helpers.ts` |
 | 1.2 kB | 0.2% | `src/types/http-status.d.ts` |
 | 1.2 kB | 0.2% | `src/types/form.d.ts` |
@@ -298,7 +298,7 @@ Each entry point and the total code it loads (including shared chunks).
 **Bundle size**: 17.7 kB
 
 **Loads these chunks** (code-splitting):
-- `Color-7f6462ab.d.mts` (28.1 kB, import-statement)
+- `Color-7f6462ab.d.mts` (32.3 kB, import-statement)
 - `guards-5b086e7c.d.mts` (2.1 kB, import-statement)
 - `index-635a11c1.d.mts` (290.1 kB, import-statement)
 
@@ -316,7 +316,7 @@ Each entry point and the total code it loads (including shared chunks).
 ### Entry: `src/colors/index.ts`
 
 **Output file**: `colors/index.mjs`
-**Bundle size**: 35.6 kB
+**Bundle size**: 39.4 kB
 
 **Loads these chunks** (code-splitting):
 - `convert-c86ef0fa.mjs` (47.1 kB, import-statement)
@@ -329,7 +329,7 @@ Each entry point and the total code it loads (including shared chunks).
 
 | Rendered Bytes | Module |
 |----------------|--------|
-| 17.9 kB | `src/colors/Color.ts` |
+| 21.6 kB | `src/colors/Color.ts` |
 | 11.6 kB | `src/colors/name.ts` |
 | 2.2 kB | `src/colors/random.ts` |
 | 2.0 kB | `src/colors/initials.ts` |
@@ -753,7 +753,7 @@ Each entry point and the total code it loads (including shared chunks).
 **Loads these chunks** (code-splitting):
 - `guards-5b086e7c.d.mts` (2.1 kB, import-statement)
 - `Stylog-34d3e1c2.d.mts` (20.7 kB, import-statement)
-- `Color-7f6462ab.d.mts` (28.1 kB, import-statement)
+- `Color-7f6462ab.d.mts` (32.3 kB, import-statement)
 
 **Bundled modules** (sorted by rendered size):
 
@@ -806,10 +806,10 @@ Each entry point and the total code it loads (including shared chunks).
 ### Entry: `src/types/colors.d.ts`
 
 **Output file**: `types/colors.d.mts`
-**Bundle size**: 1.4 kB
+**Bundle size**: 1.5 kB
 
 **Loads these chunks** (code-splitting):
-- `Color-7f6462ab.d.mts` (28.1 kB, import-statement)
+- `Color-7f6462ab.d.mts` (32.3 kB, import-statement)
 
 ### Entry: `src/types/colors.ts`
 
@@ -1117,7 +1117,7 @@ Modules imported by many files. Extracting these to shared chunks may help.
 | 15 | `src/number/utilities.ts` | `src/colors/Color.ts`, `src/colors/name.ts`, `src/converter/base.ts`, `src/converter/temp.ts`, `src/date/calculation.ts`, `src/date/utils.ts`, `src/number/basics.ts`, `src/number/Currency.ts`, `src/number/convert.ts`, `src/index.ts`, `src/pluralizer/Pluralizer.ts`, `src/object/helpers.ts`, `src/number/guards.ts`, `src/date/guards.ts`, `src/date/helpers.ts` |
 | 13 | `src/types/number.d.ts` | `src/colors/initials.d.ts`, `src/colors/name.d.ts`, `src/colors/utils.d.ts`, `src/number/basics.d.ts`, `src/number/Currency.d.ts`, `src/number/percent.d.ts`, `src/number/convert.d.ts`, `src/number/utilities.d.ts`, `src/number/range.d.ts`, `src/types/colors.d.ts`, `src/colors/Color.d.ts`, `src/number/Unit.d.ts`, `src/types/date.d.ts` |
 | 13 | `src/guards/specials.ts` | `src/hash/Cipher.ts`, `src/hash/TextCodec.ts`, `src/hash/index.ts`, `src/number/convert.ts`, `src/stylog/Stylog.ts`, `src/utils/miscellaneous.ts`, `src/hash/utils.ts`, `src/hash/helpers.ts`, `src/hash/uuid.ts`, `src/guards/index.ts`, `src/date/guards.ts`, `src/date/parse.ts`, `src/number/utilities.ts` |
-| 11 | `src/types/utils.d.ts` | `src/guards/non-primitives.d.ts`, `src/object/basics.d.ts`, `src/utils/Paginator.d.ts`, `src/types/converter.d.ts`, `src/types/form.d.ts`, `src/types/http-status.d.ts`, `src/types/object.d.ts`, `src/types/number.d.ts`, `src/types/date.d.ts`, `src/utils/miscellaneous.d.ts`, `src/types/string.d.ts` |
+| 12 | `src/types/utils.d.ts` | `src/guards/non-primitives.d.ts`, `src/object/basics.d.ts`, `src/utils/Paginator.d.ts`, `src/types/colors.d.ts`, `src/types/converter.d.ts`, `src/types/form.d.ts`, `src/types/http-status.d.ts`, `src/types/object.d.ts`, `src/types/number.d.ts`, `src/types/date.d.ts`, `src/utils/miscellaneous.d.ts`, `src/types/string.d.ts` |
 | 10 | `src/converter/constants.ts` | `src/constants.ts`, `src/converter/base.ts`, `src/converter/area.ts`, `src/converter/data.ts`, `src/converter/length.ts`, `src/converter/mass.ts`, `src/converter/temp.ts`, `src/converter/time.ts`, `src/converter/volume.ts`, `src/converter/Converter.ts` |
 | 10 | `src/colors/guards.ts` | `src/colors/Color.ts`, `src/colors/name.ts`, `src/colors/index.ts`, `src/stylog/utils.ts`, `src/stylog/Stylog.ts`, `src/stylog/index.ts`, `src/colors/helpers.ts`, `src/guards/index.ts`, `src/colors/utils.ts`, `src/colors/convert.ts` |
 | 9 | `src/types/colors.d.ts` | `src/colors/convert.d.ts`, `src/colors/initials.d.ts`, `src/colors/name.d.ts`, `src/colors/random.d.ts`, `src/colors/utils.d.ts`, `src/stylog/utils.d.ts`, `src/colors/Color.d.ts`, `src/types/stylog.d.ts`, `src/colors/guards.d.ts` |
@@ -1308,7 +1308,7 @@ Complete dependency information for each module.
 
 ### `src/colors/Color.d.ts`
 
-- **Rendered size**: 1.3 kB
+- **Rendered size**: 1.5 kB
 - **Imported by** (2 files): `src/colors/index.d.ts` `src/types/colors.d.ts`
 - **Imports**:
   - `src/types/colors.d.ts`
@@ -1316,7 +1316,7 @@ Complete dependency information for each module.
 
 ### `src/colors/Color.ts`
 
-- **Rendered size**: 17.9 kB
+- **Rendered size**: 21.6 kB
 - **Imported by** (1 files): `src/colors/index.ts`
 - **Imports**:
   - `src/colors/random.ts`
@@ -2822,12 +2822,13 @@ Complete dependency information for each module.
 
 ### `src/types/colors.d.ts`
 
-- **Rendered size**: 4.3 kB
+- **Rendered size**: 4.8 kB
 - **Imported by** (9 files): `src/colors/convert.d.ts` `src/colors/initials.d.ts` `src/colors/name.d.ts` `src/colors/random.d.ts` `src/colors/utils.d.ts` `src/stylog/utils.d.ts` `src/colors/Color.d.ts` `src/types/stylog.d.ts` `src/colors/guards.d.ts`
 - **Imports**:
   - `src/colors/Color.d.ts`
   - `src/colors/css-colors.d.ts`
   - `src/types/object.d.ts`
+  - `src/types/utils.d.ts`
   - `src/types/number.d.ts`
   - `src/types/index.d.ts`
 
@@ -3002,7 +3003,7 @@ Complete dependency information for each module.
 ### `src/types/utils.d.ts`
 
 - **Rendered size**: 11.5 kB
-- **Imported by** (11 files): `src/guards/non-primitives.d.ts` `src/object/basics.d.ts` `src/utils/Paginator.d.ts` `src/types/converter.d.ts` `src/types/form.d.ts` `src/types/http-status.d.ts` `src/types/object.d.ts` `src/types/number.d.ts` `src/types/date.d.ts` `src/utils/miscellaneous.d.ts` `src/types/string.d.ts`
+- **Imported by** (12 files): `src/guards/non-primitives.d.ts` `src/object/basics.d.ts` `src/utils/Paginator.d.ts` `src/types/colors.d.ts` `src/types/converter.d.ts` `src/types/form.d.ts` `src/types/http-status.d.ts` `src/types/object.d.ts` `src/types/number.d.ts` `src/types/date.d.ts` `src/utils/miscellaneous.d.ts` `src/types/string.d.ts`
 - **Imports**:
   - `src/types/object.d.ts`
   - `src/types/index.d.ts`
@@ -3126,12 +3127,12 @@ This section contains raw, grep-friendly data. Use these patterns:
 [RENDERED_BYTES: src/hash/utils.ts = 24473 bytes]
 [MODULE: src/date/timezone.d.ts]
 [RENDERED_BYTES: src/date/timezone.d.ts = 22738 bytes]
+[MODULE: src/colors/Color.ts]
+[RENDERED_BYTES: src/colors/Color.ts = 22101 bytes]
 [MODULE: src/string/case.ts]
 [RENDERED_BYTES: src/string/case.ts = 20590 bytes]
 [MODULE: src/hash/Signet.ts]
 [RENDERED_BYTES: src/hash/Signet.ts = 19297 bytes]
-[MODULE: src/colors/Color.ts]
-[RENDERED_BYTES: src/colors/Color.ts = 18291 bytes]
 [MODULE: src/stylog/Stylog.ts]
 [RENDERED_BYTES: src/stylog/Stylog.ts = 16392 bytes]
 [MODULE: src/string/convert.ts]
@@ -3151,7 +3152,7 @@ This section contains raw, grep-friendly data. Use these patterns:
 [MODULE: src/types/date.d.ts]
 [RENDERED_BYTES: src/types/date.d.ts = 9470 bytes]
 [MODULE: src/types/object.d.ts]
-[RENDERED_BYTES: src/types/object.d.ts = 9432 bytes]
+[RENDERED_BYTES: src/types/object.d.ts = 9411 bytes]
 [MODULE: src/number/Unit.ts]
 [RENDERED_BYTES: src/number/Unit.ts = 9403 bytes]
 [MODULE: src/pluralizer/Pluralizer.ts]
@@ -3198,6 +3199,8 @@ This section contains raw, grep-friendly data. Use these patterns:
 [RENDERED_BYTES: src/array/transform.ts = 5308 bytes]
 [MODULE: src/date/seasons.ts]
 [RENDERED_BYTES: src/date/seasons.ts = 5146 bytes]
+[MODULE: src/types/colors.d.ts]
+[RENDERED_BYTES: src/types/colors.d.ts = 4901 bytes]
 [MODULE: src/http-status/HttpStatus.ts]
 [RENDERED_BYTES: src/http-status/HttpStatus.ts = 4860 bytes]
 [MODULE: src/hash/core.ts]
@@ -3206,8 +3209,6 @@ This section contains raw, grep-friendly data. Use these patterns:
 [RENDERED_BYTES: src/guards/specials.ts = 4531 bytes]
 [MODULE: src/object/convert.ts]
 [RENDERED_BYTES: src/object/convert.ts = 4393 bytes]
-[MODULE: src/types/colors.d.ts]
-[RENDERED_BYTES: src/types/colors.d.ts = 4364 bytes]
 [MODULE: src/date/guards.ts]
 [RENDERED_BYTES: src/date/guards.ts = 4227 bytes]
 [MODULE: src/dom/query.ts]
@@ -3224,10 +3225,10 @@ This section contains raw, grep-friendly data. Use these patterns:
 [RENDERED_BYTES: src/converter/volume.ts = 3800 bytes]
 [MODULE: src/colors/css-colors.ts]
 [RENDERED_BYTES: src/colors/css-colors.ts = 3743 bytes]
+[MODULE: src/types/number.d.ts]
+[RENDERED_BYTES: src/types/number.d.ts = 3719 bytes]
 [MODULE: src/object/basics.ts]
 [RENDERED_BYTES: src/object/basics.ts = 3697 bytes]
-[MODULE: src/types/number.d.ts]
-[RENDERED_BYTES: src/types/number.d.ts = 3678 bytes]
 [MODULE: src/colors/helpers.ts]
 [RENDERED_BYTES: src/colors/helpers.ts = 3603 bytes]
 [MODULE: src/converter/temp.ts]
@@ -3285,11 +3286,11 @@ This section contains raw, grep-friendly data. Use these patterns:
 [MODULE: src/form/transform.ts]
 [RENDERED_BYTES: src/form/transform.ts = 2060 bytes]
 [MODULE: src/types/hash.d.ts]
-[RENDERED_BYTES: src/types/hash.d.ts = 2054 bytes]
+[RENDERED_BYTES: src/types/hash.d.ts = 2044 bytes]
 [MODULE: src/colors/initials.ts]
 [RENDERED_BYTES: src/colors/initials.ts = 2013 bytes]
 [MODULE: src/types/array.d.ts]
-[RENDERED_BYTES: src/types/array.d.ts = 1865 bytes]
+[RENDERED_BYTES: src/types/array.d.ts = 1887 bytes]
 [MODULE: src/stylog/utils.ts]
 [RENDERED_BYTES: src/stylog/utils.ts = 1849 bytes]
 [MODULE: src/date/parse.ts]
@@ -3305,7 +3306,7 @@ This section contains raw, grep-friendly data. Use these patterns:
 [MODULE: src/string/utilities.ts]
 [RENDERED_BYTES: src/string/utilities.ts = 1786 bytes]
 [MODULE: src/types/converter.d.ts]
-[RENDERED_BYTES: src/types/converter.d.ts = 1783 bytes]
+[RENDERED_BYTES: src/types/converter.d.ts = 1766 bytes]
 [MODULE: src/number/helpers.ts]
 [RENDERED_BYTES: src/number/helpers.ts = 1762 bytes]
 [MODULE: src/number/constants.d.ts]
@@ -3318,6 +3319,8 @@ This section contains raw, grep-friendly data. Use these patterns:
 [RENDERED_BYTES: src/number/guards.ts = 1707 bytes]
 [MODULE: src/utils/miscellaneous.d.ts]
 [RENDERED_BYTES: src/utils/miscellaneous.d.ts = 1698 bytes]
+[MODULE: src/colors/Color.d.ts]
+[RENDERED_BYTES: src/colors/Color.d.ts = 1525 bytes]
 [MODULE: src/string/guards.ts]
 [RENDERED_BYTES: src/string/guards.ts = 1466 bytes]
 [MODULE: src/object/convert.d.ts]
@@ -3326,14 +3329,12 @@ This section contains raw, grep-friendly data. Use these patterns:
 [RENDERED_BYTES: src/object/objectify.d.ts = 1423 bytes]
 [MODULE: src/string/constants.ts]
 [RENDERED_BYTES: src/string/constants.ts = 1357 bytes]
-[MODULE: src/colors/Color.d.ts]
-[RENDERED_BYTES: src/colors/Color.d.ts = 1332 bytes]
 [MODULE: src/stylog/helpers.ts]
 [RENDERED_BYTES: src/stylog/helpers.ts = 1254 bytes]
 [MODULE: src/types/http-status.d.ts]
-[RENDERED_BYTES: src/types/http-status.d.ts = 1235 bytes]
+[RENDERED_BYTES: src/types/http-status.d.ts = 1245 bytes]
 [MODULE: src/types/form.d.ts]
-[RENDERED_BYTES: src/types/form.d.ts = 1231 bytes]
+[RENDERED_BYTES: src/types/form.d.ts = 1224 bytes]
 [MODULE: src/date/calculation.ts]
 [RENDERED_BYTES: src/date/calculation.ts = 1209 bytes]
 [MODULE: src/date/seasons.d.ts]
@@ -4092,6 +4093,7 @@ This section contains raw, grep-friendly data. Use these patterns:
 [IMPORT: src/types/colors.d.ts -> src/colors/Color.d.ts]
 [IMPORT: src/types/colors.d.ts -> src/colors/css-colors.d.ts]
 [IMPORT: src/types/colors.d.ts -> src/types/object.d.ts]
+[IMPORT: src/types/colors.d.ts -> src/types/utils.d.ts]
 [IMPORT: src/types/colors.d.ts -> src/types/number.d.ts]
 [IMPORT: src/types/colors.d.ts -> src/types/index.d.ts]
 [IMPORT: src/types/converter.d.ts -> src/converter/data.d.ts]
@@ -4712,6 +4714,7 @@ This section contains raw, grep-friendly data. Use these patterns:
 [IMPORTED_BY: src/types/utils.d.ts <- src/guards/non-primitives.d.ts]
 [IMPORTED_BY: src/types/utils.d.ts <- src/object/basics.d.ts]
 [IMPORTED_BY: src/types/utils.d.ts <- src/utils/Paginator.d.ts]
+[IMPORTED_BY: src/types/utils.d.ts <- src/types/colors.d.ts]
 [IMPORTED_BY: src/types/utils.d.ts <- src/types/converter.d.ts]
 [IMPORTED_BY: src/types/utils.d.ts <- src/types/form.d.ts]
 [IMPORTED_BY: src/types/utils.d.ts <- src/types/http-status.d.ts]
@@ -4744,7 +4747,7 @@ This section contains raw, grep-friendly data. Use these patterns:
 [ENTRY: src/change-case.d.ts -> change-case.d.mts (1037 bytes)]
 [ENTRY: src/change-case.ts -> change-case.mjs (1038 bytes)]
 [ENTRY: src/colors/index.d.ts -> colors/index.d.mts (18082 bytes)]
-[ENTRY: src/colors/index.ts -> colors/index.mjs (36502 bytes)]
+[ENTRY: src/colors/index.ts -> colors/index.mjs (40312 bytes)]
 [ENTRY: src/constants.d.ts -> constants.d.mts (4929 bytes)]
 [ENTRY: src/constants.ts -> constants.mjs (7265 bytes)]
 [ENTRY: src/converter/index.d.ts -> converter/index.d.mts (1409 bytes)]
@@ -4769,7 +4772,7 @@ This section contains raw, grep-friendly data. Use these patterns:
 [ENTRY: src/stylog/index.ts -> stylog/index.mjs (23192 bytes)]
 [ENTRY: src/types/array.d.ts -> types/array.d.mts (971 bytes)]
 [ENTRY: src/types/array.ts -> types/array.mjs (621 bytes)]
-[ENTRY: src/types/colors.d.ts -> types/colors.d.mts (1465 bytes)]
+[ENTRY: src/types/colors.d.ts -> types/colors.d.mts (1579 bytes)]
 [ENTRY: src/types/colors.ts -> types/colors.mjs (621 bytes)]
 [ENTRY: src/types/converter.d.ts -> types/converter.d.mts (1052 bytes)]
 [ENTRY: src/types/converter.ts -> types/converter.mjs (621 bytes)]
@@ -4804,7 +4807,7 @@ This section contains raw, grep-friendly data. Use these patterns:
 ### Chunks
 
 ```
-[CHUNK: Color-7f6462ab.d.mts (28742 bytes)]
+[CHUNK: Color-7f6462ab.d.mts (33102 bytes)]
 [CHUNK: Stylog-34d3e1c2.d.mts (21176 bytes)]
 [CHUNK: area-860b251b.d.mts (21366 bytes)]
 [CHUNK: array-31811fb8.d.mts (6304 bytes)]
@@ -4830,7 +4833,7 @@ This section contains raw, grep-friendly data. Use these patterns:
 [CHUNK: guards-5b086e7c.d.mts (2160 bytes)]
 [CHUNK: hash-2b2d4c6d.d.mts (6273 bytes)]
 [CHUNK: http-status-0a4380ff.d.mts (3526 bytes)]
-[CHUNK: index-635a11c1.d.mts (297023 bytes)]
+[CHUNK: index-635a11c1.d.mts (297037 bytes)]
 [CHUNK: miscellaneous-d4fa91fb.d.mts (12404 bytes)]
 [CHUNK: parse-ade3c0ce.mjs (6233 bytes)]
 [CHUNK: pluralizer-8511e73d.d.mts (1421 bytes)]

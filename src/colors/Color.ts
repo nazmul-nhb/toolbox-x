@@ -17,12 +17,16 @@ import type {
 	Hex8,
 	HSL,
 	HSLA,
+	HslAdjustmentOptions,
+	HslOptions,
+	Loose360,
+	Positive360,
 	RGB,
 	RGBA,
 	Tetrad,
 	Triad,
 } from 'src/types/colors';
-import type { NumberRange, Percent } from 'src/types/number';
+import type { Percent } from 'src/types/number';
 
 /**
  * @class Represents a color in {@link Hex6 Hex}, {@link Hex8}, {@link RGB}, {@link RGBA}, {@link HSL}, and {@link HSLA} formats.
@@ -211,15 +215,15 @@ export class Color {
 				const colors = _convertColorToOthers($color);
 
 				if ('hex8' in colors) {
-					const [r, g, b] = extractAlphaColorValues(colors.rgba);
-					const [h, s, l] = extractAlphaColorValues(colors.hsla);
+					const [r, g, b, rA] = extractAlphaColorValues(colors.rgba);
+					const [h, s, l, hA] = extractAlphaColorValues(colors.hsla);
 
 					this.hex = colors.hex8.toUpperCase().slice(0, 7) as Hex6;
 					this.hex8 = colors.hex8.toUpperCase() as Hex8;
 					this.rgb = `rgb(${r}, ${g}, ${b})`;
-					this.rgba = colors.rgba;
+					this.rgba = `rgba(${r}, ${g}, ${b}, ${rA})`;
 					this.hsl = `hsl(${h}, ${s}%, ${l}%)`;
-					this.hsla = colors.hsla;
+					this.hsla = `hsla(${h}, ${s}%, ${l}%, ${hA})`;
 				} else {
 					this.hex = colors.hex.toUpperCase() as Hex6;
 					this.hex8 = this.#hex6ToHex8(colors.hex);
@@ -295,6 +299,23 @@ export class Color {
 	}
 
 	/**
+	 * @private Create a new `Color` instance from HSL values.
+	 * @param h Hue
+	 * @param s Saturation
+	 * @param l Lightness
+	 * @param a Alpha (Opacity between 0-1)
+	 * @returns Returns new `Color` instance
+	 */
+	#fromHslValues(h: number, s: number, l: number, a: number): Color {
+		const nH = ((h % 360) + 360) % 360;
+		const cS = clampNumber(s, 0, 100);
+		const cL = clampNumber(l, 0, 100);
+		const cA = parseFloat(clampNumber(a, 0, 1).toFixed(2));
+
+		return new Color(`hsla(${nH}, ${cS}%, ${cL}%, ${cA})`);
+	}
+
+	/**
 	 * @instance Sets the opacity of this color to the given **absolute** percentage and returns a new instance.
 	 *
 	 * @remarks
@@ -316,9 +337,9 @@ export class Color {
 	 * console.log(alpha75.hex8); // #FF0000BF
 	 */
 	applyOpacity(opacity: Percent): Color {
-		const hex8 = `${this.hex.slice(0, 7)}${percentToHex(opacity)}`.toUpperCase() as Hex8;
+		const [h, s, l] = extractSolidColorValues(this.hsl);
 
-		return new Color(hex8);
+		return this.#fromHslValues(h, s, l, opacity / 100);
 	}
 
 	/**
@@ -340,11 +361,7 @@ export class Color {
 	applyDarkness(percent: Percent): Color {
 		const [h, s, l, a] = extractAlphaColorValues(this.hsla);
 
-		const newL = Math.max(0, l - percent);
-
-		const newHSL = `hsl(${h}, ${s}%, ${newL}%)` as HSL;
-
-		return new Color(newHSL).applyOpacity((a * 100) as Percent);
+		return this.#fromHslValues(h, s, l - percent, a);
 	}
 
 	/**
@@ -366,11 +383,7 @@ export class Color {
 	applyBrightness(percent: Percent): Color {
 		const [h, s, l, a] = extractAlphaColorValues(this.hsla);
 
-		const newL = Math.min(100, l + percent);
-
-		const newHSL = `hsl(${h}, ${s}%, ${newL}%)` as HSL;
-
-		return new Color(newHSL).applyOpacity((a * 100) as Percent);
+		return this.#fromHslValues(h, s, l + percent, a);
 	}
 
 	/**
@@ -392,11 +405,108 @@ export class Color {
 	applyDullness(percent: Percent): Color {
 		const [h, s, l, a] = extractAlphaColorValues(this.hsla);
 
-		const newS = Math.max(0, s - percent);
+		return this.#fromHslValues(h, s - percent, l, a);
+	}
 
-		const newHSL = `hsl(${h}, ${newS}%, ${l}%)` as HSL;
+	/**
+	 * @instance Saturates the color by **adding** the given percentage points to the current saturation in HSL space.
+	 *
+	 * @remarks
+	 * - This is a **relative adjustment**: passing `25` means "increase saturation by 25 percentage points" from its current value.
+	 * - Saturation is clamped to `100%` at maximum.
+	 * - The original alpha (opacity) is preserved in the returned color.
+	 *
+	 * @param percent - The percentage points to add to saturation (`0–100`).
+	 * @returns A new `Color` instance with the increased saturation.
+	 *
+	 * @example
+	 * const muted = new Color("hsl(210, 40%, 50%)");
+	 * const vivid = muted.applySaturation(30);
+	 * console.log(vivid.hsl); // hsl(210, 70%, 50%)
+	 */
+	applySaturation(percent: Percent): Color {
+		const [h, s, l, a] = extractAlphaColorValues(this.hsla);
 
-		return new Color(newHSL).applyOpacity((a * 100) as Percent);
+		return this.#fromHslValues(h, s + percent, l, a);
+	}
+
+	/**
+	 * @instance Rotates the color's hue by the given number of degrees around the HSL color wheel.
+	 *
+	 * @remarks
+	 * - Positive values rotate clockwise; negative values rotate counter-clockwise.
+	 * - Hue automatically wraps modulo `360°`.
+	 * - Saturation, lightness, and the original alpha (opacity) are preserved.
+	 *
+	 * @param degrees - The angle in degrees to rotate the hue by (can be positive or negative).
+	 * @returns A new `Color` instance with the rotated hue.
+	 *
+	 * @example
+	 * const red = new Color("#ff0000"); // hsl(0, 100%, 50%)
+	 * const green = red.rotateHue(120);
+	 * console.log(green.hsl); // hsl(120, 100%, 50%)
+	 *
+	 * const magenta = red.rotateHue(-60);
+	 * console.log(magenta.hsl); // hsl(300, 100%, 50%)
+	 */
+	rotateHue(degrees: Loose360): Color {
+		const [h, s, l, a] = extractAlphaColorValues(this.hsla);
+
+		return this.#fromHslValues(h + degrees, s, l, a);
+	}
+
+	/**
+	 * @instance Sets absolute HSL channels (`hue`, `saturation`, and/or `lightness`) in a single operation.
+	 *
+	 * @remarks
+	 * - This is an **absolute setter**: unspecified channels retain their current values.
+	 * - `hue` wraps modulo `360°`; `saturation` and `lightness` are clamped to `0–100%`.
+	 * - More efficient than chaining separate channel adjustments since it creates only one `Color` instance.
+	 * - The original alpha (opacity) is preserved.
+	 *
+	 * @param options - Object specifying absolute `hue`, `saturation`, and/or `lightness` values.
+	 * @returns A new `Color` instance with the updated HSL channels.
+	 *
+	 * @example
+	 * const base = new Color("#3498db");
+	 * const updated = base.setHsl({ saturation: 80, lightness: 45 });
+	 */
+	setHsl(options: HslOptions): Color {
+		const [h, s, l, a] = extractAlphaColorValues(this.hsla);
+
+		return this.#fromHslValues(
+			options.hue ?? h,
+			options.saturation ?? s,
+			options.lightness ?? l,
+			a
+		);
+	}
+
+	/**
+	 * @instance Relatively adjusts one or more HSL channels (`hue`, `saturation`, and/or `lightness`) in a single operation.
+	 *
+	 * @remarks
+	 * - This is a **relative adjustment**: each provided value is added to the current channel.
+	 * - `hue` wraps modulo `360°`; `saturation` and `lightness` are clamped to `0–100%`.
+	 * - More efficient than chaining `rotateHue`, `applyBrightness`/`applyDarkness`, and `applySaturation`/`applyDullness` separately.
+	 * - The original alpha (opacity) is preserved.
+	 *
+	 * @param options - Object specifying relative `hue` (degrees), `saturation`, and/or `lightness` deltas.
+	 * @returns A new `Color` instance with the adjusted HSL channels.
+	 *
+	 * @example
+	 * const base = new Color("#3498db");
+	 * const shifted = base.adjustHsl({ hue: 30, saturation: 10, lightness: -15 });
+	 */
+	adjustHsl(options: HslAdjustmentOptions): Color {
+		const [h, s, l, a] = extractAlphaColorValues(this.hsla);
+
+		return this.#fromHslValues(
+			h + (options.hue ?? 0),
+			s + (options.saturation ?? 0),
+			l + (options.lightness ?? 0),
+			a
+		);
 	}
 
 	/**
@@ -420,12 +530,10 @@ export class Color {
 		const [h, s, l, a] = extractAlphaColorValues(this.hsla);
 
 		// Cap values to avoid overshooting
-		const newS = Math.max(0, s - (s * percent) / 100);
-		const newL = Math.min(100, l + ((100 - l) * percent) / 100);
+		const newS = s - (s * percent) / 100;
+		const newL = l + ((100 - l) * percent) / 100;
 
-		const newHSL = `hsl(${h}, ${newS}%, ${newL}%)` as HSL;
-
-		return new Color(newHSL).applyOpacity((a * 100) as Percent);
+		return this.#fromHslValues(h, newS, newL, a);
 	}
 
 	/**
@@ -459,9 +567,9 @@ export class Color {
 		const g = _blendChannel(g1, g2);
 		const b = _blendChannel(b1, b2);
 
-		const blended = `rgba(${r}, ${g}, ${b}, ${alpha})`;
+		const blended = `rgba(${r}, ${g}, ${b}, ${alpha})` as const;
 
-		return new Color(blended as RGBA);
+		return new Color(blended);
 	}
 
 	/**
@@ -501,9 +609,9 @@ export class Color {
 
 		const newHue = (h + 180) % 360;
 
-		const newHSL = `hsl(${newHue}, ${s}%, ${l}%)` as HSL;
+		const modified = `hsla(${newHue}, ${s}%, ${l}%, ${a})` as const;
 
-		return new Color(newHSL).applyOpacity((a * 100) as Percent);
+		return new Color(modified);
 	}
 
 	/**
@@ -517,12 +625,10 @@ export class Color {
 	getAnalogousColors(): Analogous {
 		const [h, s, l, a] = extractAlphaColorValues(this.hsla);
 
-		const left = `hsl(${(h + 330) % 360}, ${s}%, ${l}%)` as HSL;
-		const right = `hsl(${(h + 30) % 360}, ${s}%, ${l}%)` as HSL;
+		const left = `hsla(${(h + 330) % 360}, ${s}%, ${l}%, ${a})` as const;
+		const right = `hsla(${(h + 30) % 360}, ${s}%, ${l}%, ${a})` as const;
 
-		const analogous = [this, new Color(left), new Color(right)];
-
-		return analogous.map((c) => c.applyOpacity((a * 100) as Percent)) as Analogous;
+		return [this, new Color(left), new Color(right)];
 	}
 
 	/**
@@ -536,12 +642,10 @@ export class Color {
 	getTriadColors(): Triad {
 		const [h, s, l, a] = extractAlphaColorValues(this.hsla);
 
-		const c1 = `hsl(${(h + 120) % 360}, ${s}%, ${l}%)` as HSL;
-		const c2 = `hsl(${(h + 240) % 360}, ${s}%, ${l}%)` as HSL;
+		const c1 = `hsla(${(h + 120) % 360}, ${s}%, ${l}%, ${a})` as const;
+		const c2 = `hsla(${(h + 240) % 360}, ${s}%, ${l}%, ${a})` as const;
 
-		const triad = [this, new Color(c1), new Color(c2)];
-
-		return triad.map((c) => c.applyOpacity((a * 100) as Percent)) as Triad;
+		return [this, new Color(c1), new Color(c2)];
 	}
 
 	/**
@@ -555,13 +659,11 @@ export class Color {
 	getTetradColors(): Tetrad {
 		const [h, s, l, a] = extractAlphaColorValues(this.hsla);
 
-		const c1 = `hsl(${(h + 90) % 360}, ${s}%, ${l}%)` as HSL;
-		const c2 = `hsl(${(h + 180) % 360}, ${s}%, ${l}%)` as HSL;
-		const c3 = `hsl(${(h + 270) % 360}, ${s}%, ${l}%)` as HSL;
+		const c1 = `hsla(${(h + 90) % 360}, ${s}%, ${l}%, ${a})` as const;
+		const c2 = `hsla(${(h + 180) % 360}, ${s}%, ${l}%, ${a})` as const;
+		const c3 = `hsla(${(h + 270) % 360}, ${s}%, ${l}%, ${a})` as const;
 
-		const tetrad = [this, new Color(c1), new Color(c2), new Color(c3)];
-
-		return tetrad.map((c) => c.applyOpacity((a * 100) as Percent)) as Tetrad;
+		return [this, new Color(c1), new Color(c2), new Color(c3)];
 	}
 
 	/**
@@ -582,20 +684,19 @@ export class Color {
 	 * console.log(palette.map((color) => color.hex));
 	 * // ['#FF0000', '#80FF00', '#00FFFF', '#8000FF']
 	 */
-	generatePalette(count?: NumberRange<1, 360>, step?: NumberRange<1, 360>): Array<Color> {
+	generatePalette(count?: Positive360, step?: Positive360): Array<Color> {
 		const [h, s, l, a] = extractAlphaColorValues(this.hsla);
 
 		const clampedCount = clampNumber(count ?? 7, 1, 360);
 		const calculatedStep = step ? clampNumber(step, 1, 360) : 360 / clampedCount;
 
-		const colors: Color[] = [];
+		const colors: Array<Color> = [];
 
 		for (let i = 0; i < clampedCount; i++) {
 			const newHue = (h + calculatedStep * i) % 360;
-			const newHSL = `hsl(${newHue}, ${s}%, ${l}%)` as HSL;
-			const color = new Color(newHSL).applyOpacity((a * 100) as Percent);
+			const modified = `hsla(${newHue}, ${s}%, ${l}%, ${a})` as const;
 
-			colors.push(color);
+			colors.push(new Color(modified));
 		}
 
 		return colors;
@@ -611,6 +712,7 @@ export class Color {
 
 		if (ratio >= 7) return 'AAA';
 		if (ratio >= 4.5) return 'AA';
+
 		return 'Fail';
 	}
 

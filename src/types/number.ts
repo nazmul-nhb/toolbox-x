@@ -55,7 +55,7 @@ export type NumberRange<From extends number, To extends number> = Exclude<
 >;
 
 /** - Number value in percentage `(0% - 100%)` without `%` symbol. */
-export type Percent = Enumerate<101>;
+export type Percent = LooseLiteral<Enumerate<101>>;
 
 /** - Options for random number generator */
 export interface RandomNumberOptions {
@@ -154,8 +154,7 @@ export type CurrencyCode = keyof typeof CURRENCY_LOCALES | (typeof CURRENCY_CODE
 
 /** - List of all supported BCP 47 locales */
 export type LocaleCode =
-	| (typeof CURRENCY_LOCALES)[keyof typeof CURRENCY_LOCALES]
-	| (typeof LOCALE_CODES)[number];
+	(typeof CURRENCY_LOCALES)[keyof typeof CURRENCY_LOCALES] | (typeof LOCALE_CODES)[number];
 
 /** * Fiat currencies supported by Frankfurter API */
 export type FrankFurterCurrency = (typeof FRANKFURTER_CURRENCIES)[number];

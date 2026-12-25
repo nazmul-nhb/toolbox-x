@@ -193,7 +193,7 @@ export const convertRgbToRgba = (r: number, g: number, b: number, a: number = 1)
 		console.warn(`Alpha value must be between 0-1, ${a} converted to 1!`);
 	}
 
-	return `rgba(${r}, ${g}, ${b}, ${parseFloat(newAlpha.toFixed(1))})`;
+	return `rgba(${r}, ${g}, ${b}, ${parseFloat(newAlpha.toFixed(2))})`;
 };
 
 /**
@@ -242,7 +242,7 @@ export const convertHslaToRgba = (h: number, s: number, l: number, a: number = 1
 	const rgb = convertHslToRgb(h, s, l);
 	const [r, g, b] = extractSolidColorValues(rgb);
 
-	return convertRgbToRgba(r, g, b, parseFloat(newAlpha.toFixed(1)));
+	return convertRgbToRgba(r, g, b, parseFloat(newAlpha.toFixed(2)));
 };
 
 /**
@@ -266,7 +266,7 @@ export const convertRgbaToHsla = (r: number, g: number, b: number, a: number = 1
 	const hsl = convertRgbToHsl(r, g, b);
 	const [h, s, l] = extractSolidColorValues(hsl);
 
-	return `hsla(${h}, ${s}%, ${l}%, ${parseFloat(newAlpha.toFixed(1))})`;
+	return `hsla(${h}, ${s}%, ${l}%, ${parseFloat(newAlpha.toFixed(2))})`;
 };
 
 /**
@@ -285,7 +285,7 @@ export const convertHex8ToRgba = (hex8: Hex8): RGBA => {
 	const b = parseInt(hex.slice(4, 6), 16);
 	const a = parseInt(hex.slice(6, 8), 16) / 255;
 
-	return `rgba(${r}, ${g}, ${b}, ${parseFloat(a.toFixed(1))})`;
+	return `rgba(${r}, ${g}, ${b}, ${parseFloat(a.toFixed(2))})`;
 };
 
 /**

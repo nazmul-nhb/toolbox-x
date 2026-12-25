@@ -236,4 +236,22 @@ describe('Manipulate Colors', () => {
 		expect(color.isLightColor()).toBe(false);
 		expect(color.isLightColor()).toBe(false);
 	});
+
+	it('should saturate, rotate hue, setHsl, and adjustHsl while preserving alpha', () => {
+		const muted = new Color('hsla(210, 40%, 50%, 0.5)');
+		expect(muted.applySaturation(30).hsl).toBe('hsl(210, 70%, 50%)');
+		expect(muted.applySaturation(30).hex8.endsWith('80')).toBe(true);
+
+		const red = new Color('#ff000080');
+		expect(red.rotateHue(120).hex8).toBe('#00FF0080');
+		expect(red.rotateHue(-60).hex8).toBe('#FF00FF80');
+
+		const setColor = muted.setHsl({ hue: 120, lightness: 40 });
+		expect(setColor.hsl).toBe('hsl(120, 40%, 40%)');
+		expect(setColor.hex8.endsWith('80')).toBe(true);
+
+		const adjusted = muted.adjustHsl({ hue: 30, saturation: 10, lightness: -10 });
+		expect(adjusted.hsl).toBe('hsl(240, 50%, 40%)');
+		expect(adjusted.hex8.endsWith('80')).toBe(true);
+	});
 });

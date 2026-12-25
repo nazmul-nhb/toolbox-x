@@ -141,6 +141,147 @@ console.log(dullPink.hsl);
 
 ---
 
+### `applySaturation()`
+
+Saturates the color by **adding** the given percentage points to the current saturation in HSL space.
+
+> This is a **relative adjustment**: passing `25` means "increase saturation by 25 percentage points" from its current value.
+
+#### Signature
+
+```typescript
+applySaturation(percent: Percent): Color
+```  
+
+#### Parameters
+
+| Parameter | Type      | Description                                         |
+| :-------- | :-------- | :-------------------------------------------------- |
+| `percent` | `Percent` | Percentage points to add to saturation (`0–100`).   |
+
+#### Returns
+
+- **`Color`**: A new saturated `Color` instance. Increases saturation in HSL space, clamping to `100%` if the result exceeds it. The original alpha (opacity) is preserved.
+
+#### Example
+
+```ts pg
+import { Color } from 'toolbox-x/colors';
+
+const muted = new Color("hsl(210, 40%, 50%)");
+const vivid = muted.applySaturation(30); // 30% more saturated
+console.log(vivid.hsl);
+```  
+
+---
+
+### `rotateHue()`
+
+Rotates the color's hue by the given number of degrees around the HSL color wheel.
+
+> Hue wraps automatically modulo `360°`, supporting both positive (clockwise) and negative (counter-clockwise) angles.
+
+#### Signature
+
+```typescript
+rotateHue(degrees: number): Color
+```  
+
+#### Parameters
+
+| Parameter | Type     | Description                                                   |
+| :-------- | :------- | :------------------------------------------------------------ |
+| `degrees` | `number` | Angle in degrees to rotate the hue by (positive or negative). |
+
+#### Returns
+
+- **`Color`**: A new `Color` instance with the rotated hue. Saturation, lightness, and the original alpha (opacity) are preserved.
+
+#### Example
+
+```ts pg
+import { Color } from 'toolbox-x/colors';
+
+const red = new Color("#ff0000");
+const green = red.rotateHue(120); // Rotate +120°
+const magenta = red.rotateHue(-60); // Rotate -60° (wraps to 300°)
+console.log(green.hex, magenta.hex);
+```  
+
+---
+
+### `setHsl()`
+
+Sets absolute HSL channels (`hue`, `saturation`, and/or `lightness`) in a single operation.
+
+> This is an **absolute setter**: unspecified channels retain their current values, and only one new `Color` instance is created.
+
+#### Signature
+
+```typescript
+setHsl(options: HslOptions): Color
+```  
+
+#### Parameters
+
+| Parameter            | Type      | Description                                               |
+| :------------------- | :-------- | :-------------------------------------------------------- |
+| `options.hue`        | `number`  | Optional absolute hue angle (`0–360`, wraps modulo `360`). |
+| `options.saturation` | `Percent` | Optional absolute saturation percentage (`0–100`).        |
+| `options.lightness`  | `Percent` | Optional absolute lightness percentage (`0–100`).         |
+
+#### Returns
+
+- **`Color`**: A new `Color` instance with the specified HSL channels updated and original alpha (opacity) preserved.
+
+#### Example
+
+```ts pg
+import { Color } from 'toolbox-x/colors';
+
+const base = new Color("#3498db");
+const updated = base.setHsl({ saturation: 80, lightness: 45 });
+console.log(updated.hsl);
+```  
+
+---
+
+### `adjustHsl()`
+
+Relatively adjusts one or more HSL channels (`hue`, `saturation`, and/or `lightness`) in a single operation.
+
+> This is a **relative adjustment**: each provided value is added to the current channel in one pass, avoiding intermediate `Color` allocations from chaining.
+
+#### Signature
+
+```typescript
+adjustHsl(options: HslAdjustmentOptions): Color
+```  
+
+#### Parameters
+
+| Parameter            | Type     | Description                                                    |
+| :------------------- | :------- | :------------------------------------------------------------- |
+| `options.hue`        | `number` | Optional degrees to rotate hue by (wraps modulo `360`).        |
+| `options.saturation` | `number` | Optional percentage points to add/subtract (`-100` to `100`).  |
+| `options.lightness`  | `number` | Optional percentage points to add/subtract (`-100` to `100`).  |
+
+#### Returns
+
+- **`Color`**: A new `Color` instance with the adjusted HSL channels and original alpha (opacity) preserved.
+
+#### Example
+
+```ts pg
+import { Color } from 'toolbox-x/colors';
+
+const base = new Color("#3498db");
+const shifted = base.adjustHsl({ hue: 30, saturation: 10, lightness: -15 });
+console.log(shifted.hsl);
+```  
+
+---
+
 ### `applyWhiteShade()`
 
 Softens the color toward white by **proportionally** reducing saturation and increasing lightness.

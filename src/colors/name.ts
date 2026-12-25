@@ -38,7 +38,7 @@ import type { Percent } from 'src/types/number';
 import type { StrictObject } from 'src/types/object';
 
 const UINT32_RANGE = 4294967296;
-const DEFAULT_HUE_RANGE: RangeTuple = [0, 360];
+const DEFAULT_HUE_RANGE: RangeTuple<0, 360> = [0, 360];
 const DEFAULT_SATURATION_RANGE: RangeTuple = [45, 95];
 const DEFAULT_LIGHTNESS_RANGE: RangeTuple = [30, 72];
 

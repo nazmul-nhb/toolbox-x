@@ -1,8 +1,9 @@
 import type { Color } from 'src/colors/Color';
 import type { CSS_COLORS } from 'src/colors/css-colors';
 import type { AdvancedTypes, Branded, Maybe, Primitive } from 'src/types/index';
-import type { Percent } from 'src/types/number';
+import type { NumberRange, Percent } from 'src/types/number';
 import type { GenericObject } from 'src/types/object';
+import type { LooseLiteral } from 'src/types/utils';
 
 /** - A string, number for generating color. */
 export type ColorInput = string | number;
@@ -218,7 +219,20 @@ export type ColorForName<
 /**
  * Minimum and maximum of a range
  */
-export type RangeTuple = readonly [number, number];
+export type RangeTuple<Min extends number = 0, Max extends number = 100> = readonly [
+	LooseLiteral<NumberRange<Min, Max>>,
+	LooseLiteral<NumberRange<Min, Max>>,
+];
+
+/**
+ * Represents integers from 1 to 360
+ */
+export type Positive360 = NumberRange<1, 360>;
+
+/**
+ * Represents integers from 1 to 360 and any other numbers
+ */
+export type Loose360 = LooseLiteral<Positive360>;
 
 /** Configuration options for `getColorForName`. */
 export interface ColorNameOptions<
@@ -248,15 +262,15 @@ export interface ColorNameOptions<
 	/**
 	 * Inclusive `[min, max]` hue range in degrees (`0`–`360`). Defaults to `[0, 360]`.
 	 */
-	hueRange?: RangeTuple;
+	hueRange?: RangeTuple<0, 360>;
 	/**
 	 * Inclusive `[min, max]` saturation percentage range (`0`–`100`). Defaults to `[45, 95]`.
 	 */
-	saturationRange?: RangeTuple;
+	saturationRange?: RangeTuple<0, 100>;
 	/**
 	 * Inclusive `[min, max]` lightness percentage range (`0`–`100`). Defaults to `[30, 72]`.
 	 */
-	lightnessRange?: RangeTuple;
+	lightnessRange?: RangeTuple<0, 100>;
 	/**
 	 * Exact-match custom color overrides keyed by name/stringified number.
 	 */
@@ -281,3 +295,23 @@ export type CustomColors = Partial<Record<string, ColorType | CSSColor>>;
  * Array of different color types including css named colors
  */
 export type ColorPalette = Array<ColorType | CSSColor>;
+
+/** Options for setting absolute HSL channels in `Color.setHsl()`. */
+export interface HslOptions {
+	/** Hue angle in degrees (`0–360`, wraps modulo `360`). */
+	hue?: Loose360;
+	/** Saturation percentage (`0–100`). */
+	saturation?: Percent;
+	/** Lightness percentage (`0–100`). */
+	lightness?: Percent;
+}
+
+/** Options for relatively adjusting HSL channels in `Color.adjustHsl()`. */
+export interface HslAdjustmentOptions {
+	/** Degrees to rotate hue by (positive or negative, wraps modulo `360`). */
+	hue?: Loose360;
+	/** Percentage points to add or subtract from saturation (`-100` to `100`). */
+	saturation?: Percent;
+	/** Percentage points to add or subtract from lightness (`-100` to `100`). */
+	lightness?: Percent;
+}
