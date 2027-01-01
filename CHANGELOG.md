@@ -4,6 +4,14 @@ All notable changes to **toolbox-x** will be documented in this file.
 
 > Auto-generated from git history using [changelog-maker](https://github.com/nodejs/changelog-maker).
 
+## [v2.10.1](https://github.com/nazmul-nhb/toolbox-x/releases/tag/v2.10.1) — 2027-01-01
+
+[Compare changes](https://github.com/nazmul-nhb/toolbox-x/compare/v2.10.0...v2.10.1)
+
+* \[[`b5d30eb469`](https://github.com/nazmul-nhb/toolbox-x/commit/b5d30eb469)] - 🔧 update(docs): updated tsdocs for number converters (Nazmul Hassan)
+* \[[`2994e11ddb`](https://github.com/nazmul-nhb/toolbox-x/commit/2994e11ddb)] - 🛠️ chore(docs): synced changelog and re-ran stats (Nazmul Hassan)
+* \[[`71c4598b6b`](https://github.com/nazmul-nhb/toolbox-x/commit/71c4598b6b)] - 📚 docs: updated CHANGELOG.md for v2.10.0 (github-actions\[bot])
+
 ## [v2.10.0](https://github.com/nazmul-nhb/toolbox-x/releases/tag/v2.10.0) — 2026-12-25
 
 [Compare changes](https://github.com/nazmul-nhb/toolbox-x/compare/v2.9.0...v2.10.0)
