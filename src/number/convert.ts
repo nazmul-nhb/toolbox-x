@@ -350,7 +350,7 @@ export function wordsToNumber(word: string): number {
  * 	   - Returns empty string if the input is non empty string.
  *
  * @param bnDigit - A string containing Bangla (Arabic system) digits.
- * @param forceNumber - Whether to force number conversion even if the input includes non-digit character(s). Default is `false`.
+ * @param forceNumber - Whether to force number conversion even if the input includes non-digit character(s). @default `true`.
  *
  * @example
  * banglaToDigit('১২৩abc'); // 123
@@ -393,7 +393,7 @@ export function banglaToDigit<Force extends boolean = true>(
  * - Returns empty string for invalid input.
  *
  * @param digit - A number or string containing Latin (Arabic system) digits.
- * @param preserveNonDigit - Whether to preserve non-digit characters in the output. Default is `true`.
+ * @param preserveNonDigit - Whether to preserve non-digit characters in the output. @default `true`.
  *
  * @example
  * digitToBangla(123);          // "১২৩"
